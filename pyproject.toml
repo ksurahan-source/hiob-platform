@@ -48,3 +48,15 @@ target = "hiob_platform.render_gate"
 path = "hiob_platform/native/Cargo.toml"
 binding = "PyO3"
 args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_platform.notify"
+path = "hiob_platform/native/Cargo.toml"
+binding = "PyO3"
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_platform.schemas"
+path = "hiob_platform/native/Cargo.toml"
+binding = "PyO3"
+args = ["--locked"]

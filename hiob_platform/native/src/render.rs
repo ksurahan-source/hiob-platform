@@ -115,9 +115,13 @@ fn render_gate(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("CAPTION_TRACK", "caption")?;
     m.add("SFX_TRACK", "sfx")?;
     let fields = PyList::empty(py);
-    fields.append(("ok", "bool"))?;
+    let builtin = py.import("builtins")?;
+    let strings = builtin
+        .getattr("tuple")?
+        .get_item((builtin.getattr("str")?, builtin.getattr("Ellipsis")?))?;
+    fields.append(("ok", builtin.getattr("bool")?))?;
     for name in ["violations", "warnings"] {
-        fields.append((name, "tuple[str, ...]", PyTuple::empty(py)))?;
+        fields.append((name, &strings, PyTuple::empty(py)))?;
     }
     let options = PyDict::new(py);
     options.set_item("frozen", true)?;

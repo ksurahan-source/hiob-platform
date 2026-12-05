@@ -1,0 +1,17 @@
+Validation schema for production_jobs row updates.
+
+Fields match the actual production_jobs table columns:
+  - status: "running" | "succeeded" | "failed" | "cancelled" | "skipped"
+  - started_at: ISO timestamp or "now()" (Supabase special)
+  - ended_at: ISO timestamp or "now()" (Supabase special)
+  - span_id: Trace span ID (optional)
+  - modal_call_id: Modal call ID (optional)
+  - error: Error dict with message + code (optional)
+  - attributes: Arbitrary metadata dict (optional)
+  - updated_at: Updated timestamp (always set by DB trigger, omitted here)
+
+Design:
+  - Permissive: extra='ignore' allows new DB columns without breaking validation
+  - Required: status only (minimal safety)
+  - Optional: span_id, modal_call_id, error, attributes
+  - Special: "now()" is valid for timestamp fields (Supabase PostgreSQL function)
