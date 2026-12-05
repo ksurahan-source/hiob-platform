@@ -10,27 +10,32 @@ type Obj<'p> = Bound<'p, PyAny>;
 const REQUIRED: [&str; 4] = ["visual", "voiceover", "music", "sfx"];
 const OPTIONAL: [&str; 2] = ["caption", "title_style"];
 const APPROVED: [&str; 3] = ["approved", "queued", "produced"];
-fn table<'p>(client: &Obj<'p>, t: &str) -> PyResult<Obj<'p>> {
+pub(crate) fn table<'p>(client: &Obj<'p>, t: &str) -> PyResult<Obj<'p>> {
     client.call_method1("table", (t,))
 }
-fn data<'p>(q: Obj<'p>) -> PyResult<Obj<'p>> {
+pub(crate) fn data<'p>(q: Obj<'p>) -> PyResult<Obj<'p>> {
     q.call_method0("execute")?.getattr("data")
 }
-fn first<'p>(rows: Obj<'p>) -> PyResult<Obj<'p>> {
+pub(crate) fn first<'p>(rows: Obj<'p>) -> PyResult<Obj<'p>> {
     if rows.is_truthy()? {
         rows.get_item(0)
     } else {
         Ok(PyDict::new(rows.py()).into_any())
     }
 }
-fn update<'p>(c: &Obj<'p>, t: &str, id: &str, values: &Bound<'p, PyDict>) -> PyResult<Obj<'p>> {
+pub(crate) fn update<'p>(
+    c: &Obj<'p>,
+    t: &str,
+    id: &str,
+    values: &Bound<'p, PyDict>,
+) -> PyResult<Obj<'p>> {
     first(data(
         table(c, t)?
             .call_method1("update", (values,))?
             .call_method1("eq", ("id", id))?,
     )?)
 }
-fn insert<'p>(c: &Obj<'p>, t: &str, values: &Bound<'p, PyDict>) -> PyResult<Obj<'p>> {
+pub(crate) fn insert<'p>(c: &Obj<'p>, t: &str, values: &Bound<'p, PyDict>) -> PyResult<Obj<'p>> {
     data(table(c, t)?.call_method1("insert", (values,))?)?.get_item(0)
 }
 fn lookup<'p>(c: &Obj<'p>, t: &str, cols: &str, id: &str) -> PyResult<Obj<'p>> {
