@@ -300,6 +300,7 @@ fn normalize_script_lines(
 }
 #[pymodule]
 fn pronunciation(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.pronunciation")?;
     let py = m.py();
     let re = py.import("re")?;
     for (key, pattern) in [

@@ -99,6 +99,7 @@ fn resolve_font_family<'p>(
 
 #[pymodule]
 fn brand_kit(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.brand_kit")?;
     let py = m.py();
     m.add("httpx", py.import("httpx")?)?;
     let types = PyDict::new(py);

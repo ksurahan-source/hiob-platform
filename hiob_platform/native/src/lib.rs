@@ -28,6 +28,7 @@ fn get_service_client(py: Python<'_>) -> PyResult<Bound<'_, PyAny>> {
 
 #[pymodule]
 fn client(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.client")?;
     let supabase = m.py().import("supabase")?;
     for name in ["Client", "create_client"] {
         m.add(name, supabase.getattr(name)?)?;
@@ -83,6 +84,7 @@ fn _latest_art_director_output<'p>(
 
 #[pymodule]
 fn agent_outputs(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.agent_outputs")?;
     m.add_function(wrap_pyfunction!(_latest_art_director_output, m)?)
 }
 
@@ -102,4 +104,5 @@ mod placement;
 mod runs;
 
 mod roles;
+mod root;
 mod team;

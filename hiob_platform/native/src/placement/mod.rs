@@ -92,6 +92,7 @@ fn _artifact_from_item<'p>(
     reuse: &str,
 ) -> PyResult<Obj<'p>> {
     let py = client.py();
+    let artifact_table = table(client, "artifact")?;
     let attrs = fields!(py;"placed_from_asset_library_item"=>item.call_method1("get",("id",))?,"source"=>"imported","reuse"=>reuse);
     let entry = fields!(py;"run_id"=>run_id,"slot_id"=>slot_id,"version"=>_next_artifact_version(client,slot_id)?,"source"=>"imported","storage"=>item.call_method1("get",("storage","supabase"))?,"attributes"=>attrs);
     for k in ["storage_key", "sha256", "mime"] {
@@ -100,7 +101,7 @@ fn _artifact_from_item<'p>(
     for k in ["bytes", "duration_ms", "width", "height"] {
         entry.set_item(k, item.call_method1("get", (k,))?)?;
     }
-    data(table(client, "artifact")?.call_method1("insert", (entry,))?)?.get_item(0)
+    data(artifact_table.call_method1("insert", (entry,))?)?.get_item(0)
 }
 #[pyfunction(signature=(ordered_beats,existing_by_beat,per,base_end,*,at_ms=None,mode="at_beat"))]
 fn _resolve_placements<'p>(
@@ -286,6 +287,7 @@ fn _place_media<'p>(
 }
 #[pymodule]
 fn placement(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.placement")?;
     let py = m.py();
     m.add("Client", py.import("supabase")?.getattr("Client")?)?;
     m.add("_DEFAULT_CLIP_MS", 4000)?;

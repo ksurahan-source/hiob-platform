@@ -154,6 +154,7 @@ fn notify_regen<'p>(
 }
 #[pymodule(name = "notify")]
 fn init(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.notify")?;
     let py = m.py();
     m.add("httpx", py.import("httpx")?)?;
     let colors = PyDict::new(py);

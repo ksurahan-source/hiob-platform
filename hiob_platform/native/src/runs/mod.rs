@@ -292,6 +292,7 @@ fn maybe_mark_run_produced<'p>(client: &Obj<'p>, run_id: &str) -> PyResult<Obj<'
 }
 #[pymodule]
 fn runs(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.runs")?;
     let py = m.py();
     m.add("Client", py.import("supabase")?.getattr("Client")?)?;
     for (name, values) in [
