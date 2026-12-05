@@ -235,6 +235,7 @@ fn upload_artifact<'p>(
 
 #[pymodule]
 fn storage(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.storage")?;
     let py = m.py();
     m.add("BUCKET", BUCKET)?;
     m.add("Client", py.import("supabase")?.getattr("Client")?)?;

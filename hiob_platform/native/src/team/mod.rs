@@ -19,6 +19,7 @@ mod subshots;
 mod timeline;
 #[pymodule]
 fn team(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.team")?;
     records::register(m)?;
     timeline::register(m)?;
     coverage::register(m)?;

@@ -1,0 +1,1566 @@
+[
+  {
+    "case": "test_storage_slug_tags_and_asset_kind",
+    "module": "storage",
+    "function": "canonical_brand_slug",
+    "settings": {},
+    "args": [" 뷰오케이 "],
+    "kwargs": {},
+    "io": [],
+    "return": "viewok"
+  },
+  {
+    "case": "test_storage_slug_tags_and_asset_kind",
+    "module": "storage",
+    "function": "canonical_brand_slug",
+    "settings": {},
+    "args": ["Hello World"],
+    "kwargs": {},
+    "io": [],
+    "return": "hello-world"
+  },
+  {
+    "case": "test_storage_slug_tags_and_asset_kind",
+    "module": "storage",
+    "function": "canonical_brand_slug",
+    "settings": {},
+    "args": ["미등록"],
+    "kwargs": {},
+    "io": [],
+    "return": "미등록"
+  },
+  {
+    "case": "test_storage_slug_tags_and_asset_kind",
+    "module": "storage",
+    "function": "canonicalize_brand_tags",
+    "settings": {},
+    "args": [null],
+    "kwargs": {},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_storage_slug_tags_and_asset_kind",
+    "module": "storage",
+    "function": "canonicalize_brand_tags",
+    "settings": {},
+    "args": [["brand:뷰오케이","brand:viewok","product:Hello World","plain","plain"]],
+    "kwargs": {},
+    "io": [],
+    "return": ["brand:viewok","product:hello-world","plain"]
+  },
+  {
+    "case": "test_storage_slug_tags_and_asset_kind",
+    "module": "storage",
+    "function": "_asset_kind",
+    "settings": {},
+    "args": ["image/png"],
+    "kwargs": {},
+    "io": [],
+    "return": "image"
+  },
+  {
+    "case": "test_storage_slug_tags_and_asset_kind",
+    "module": "storage",
+    "function": "_asset_kind",
+    "settings": {},
+    "args": ["video/mp4"],
+    "kwargs": {},
+    "io": [],
+    "return": "video"
+  },
+  {
+    "case": "test_storage_slug_tags_and_asset_kind",
+    "module": "storage",
+    "function": "_asset_kind",
+    "settings": {},
+    "args": ["audio/wav"],
+    "kwargs": {},
+    "io": [],
+    "return": "audio"
+  },
+  {
+    "case": "test_storage_slug_tags_and_asset_kind",
+    "module": "storage",
+    "function": "_asset_kind",
+    "settings": {},
+    "args": ["text/plain"],
+    "kwargs": {},
+    "io": [],
+    "return": "text"
+  },
+  {
+    "case": "test_storage_slug_tags_and_asset_kind",
+    "module": "storage",
+    "function": "_asset_kind",
+    "settings": {},
+    "args": ["x/y"],
+    "kwargs": {},
+    "io": [],
+    "return": "template"
+  },
+  {
+    "case": "test_upload_artifact_and_public_url",
+    "module": "storage",
+    "function": "upload_artifact",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attributes":{"source":"upload","tags":["brand:뷰오케이"]},"bytes_data":{"$bytes":[100,97,116,97]},"extension":"png","mime":"image/png","run_id":"r","slot_id":"s"},
+    "io": [
+      {"args":["hiob-artifacts"],"call":"storage.from_","kwargs":{},"return":{"$fixture":"bucket"}},
+      {"args":["r/s/3a6eb0790f39ac87.png",{"$bytes":[100,97,116,97]}],"call":"bucket.upload","kwargs":{"file_options":{"content-type":"image/png","upsert":"true"}},"return":null},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["slot_id","s"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"source":"upload","tags":["brand:뷰오케이"]},"bytes":4,"duration_ms":null,"height":null,"mime":"image/png","preview_text":null,"produced_by_span":null,"run_id":"r","sha256":"3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7","slot_id":"s","source":"ai","storage":"supabase","storage_key":"r/s/3a6eb0790f39ac87.png","version":1,"width":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"a","storage_key":"k"}]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"current_artifact_id":"a"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","s"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":[{"$fixture":"client"}],"call":"hook.register_asset_library_item","kwargs":{"artifact":{"id":"a","storage_key":"k"},"attributes":{"source":"upload","tags":["brand:뷰오케이"]},"kind":"image","license":null,"preview_text":null,"provider":null,"provider_model":null,"reuse_scope":"workspace","run_id":"r","source":"upload","tags":["brand:뷰오케이"],"title":null},"return":null}
+    ],
+    "return": {"id":"a","storage_key":"k"}
+  },
+  {
+    "case": "test_upload_artifact_and_public_url",
+    "module": "storage",
+    "function": "upload_artifact",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"bytes_data":{"$bytes":[100,97,116,97]},"extension":"txt","mime":"text/plain","run_id":"r","set_current":false,"slot_id":"s"},
+    "io": [
+      {"args":["hiob-artifacts"],"call":"storage.from_","kwargs":{},"return":{"$fixture":"bucket"}},
+      {"args":["r/s/3a6eb0790f39ac87.txt",{"$bytes":[100,97,116,97]}],"call":"bucket.upload","kwargs":{"file_options":{"content-type":"text/plain","upsert":"true"}},"return":null},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["slot_id","s"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"version":2}]}},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"bytes":4,"duration_ms":null,"height":null,"mime":"text/plain","preview_text":null,"produced_by_span":null,"run_id":"r","sha256":"3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7","slot_id":"s","source":"ai","storage":"supabase","storage_key":"r/s/3a6eb0790f39ac87.txt","version":3,"width":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"b"}]}},
+      {"args":[{"$fixture":"client"}],"call":"hook.register_asset_library_item","kwargs":{"artifact":{"id":"b"},"attributes":{},"kind":"text","license":null,"preview_text":null,"provider":null,"provider_model":null,"reuse_scope":"workspace","run_id":"r","source":"ai","tags":null,"title":null},"return":null}
+    ],
+    "return": {"id":"b"}
+  },
+  {
+    "case": "test_upload_artifact_and_public_url",
+    "module": "storage",
+    "function": "public_url",
+    "settings": {},
+    "args": [{"$fixture":"client"},"key"],
+    "kwargs": {},
+    "io": [
+      {"args":["hiob-artifacts"],"call":"storage.from_","kwargs":{},"return":{"$fixture":"bucket"}},
+      {"args":["key"],"call":"bucket.get_public_url","kwargs":{},"return":"https://cdn.example/key"}
+    ],
+    "return": "https://cdn.example/key"
+  },
+  {
+    "case": "test_resolve_pool_hash_paths",
+    "module": "storage",
+    "function": "resolve_pool_asset_sha256",
+    "settings": {},
+    "args": [{"$fixture":"client"},{"attributes":{"sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}}],
+    "kwargs": {},
+    "io": [],
+    "return": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "case": "test_resolve_pool_hash_paths",
+    "module": "storage",
+    "function": "resolve_pool_asset_sha256",
+    "settings": {},
+    "args": [{"$fixture":"client"},{"id":"x"}],
+    "kwargs": {},
+    "io": [],
+    "raises": ["ValueError","asset_pool row x has no storage_key; cannot compute sha256"]
+  },
+  {
+    "case": "test_resolve_pool_hash_paths",
+    "module": "storage",
+    "function": "resolve_pool_asset_sha256",
+    "settings": {},
+    "args": [{"$fixture":"client"},{"attributes":{"other":1},"id":"x","storage_key":"key"}],
+    "kwargs": {},
+    "io": [
+      {"args":["hiob-artifacts"],"call":"storage.from_","kwargs":{},"return":{"$fixture":"bucket"}},
+      {"args":["key"],"call":"bucket.download","kwargs":{},"return":{"$bytes":[98,121,116,101,115]}},
+      {"args":["asset_pool"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"other":1,"sha256":"277089d91c0bdf4f2e6862ba7e4a07605119431f5d13f726dd352b06f1b206a9"}}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","x"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": "277089d91c0bdf4f2e6862ba7e4a07605119431f5d13f726dd352b06f1b206a9"
+  },
+  {
+    "case": "test_resolve_pool_hash_paths",
+    "module": "storage",
+    "function": "resolve_pool_asset_sha256",
+    "settings": {},
+    "args": [{"$fixture":"client"},{"id":"x","storage_key":"key"}],
+    "kwargs": {},
+    "io": [
+      {"args":["hiob-artifacts"],"call":"storage.from_","kwargs":{},"return":{"$fixture":"bucket"}},
+      {"args":["key"],"call":"bucket.download","kwargs":{},"return":{"$bytes":[98,121,116,101,115]}},
+      {"args":["asset_pool"],"call":"db.table","kwargs":{},"raises":["RuntimeError","write failed"]}
+    ],
+    "return": "277089d91c0bdf4f2e6862ba7e4a07605119431f5d13f726dd352b06f1b206a9"
+  },
+  {
+    "case": "test_resolve_pool_hash_paths",
+    "module": "storage",
+    "function": "resolve_pool_asset_sha256",
+    "settings": {},
+    "args": [{"$fixture":"client"},{"storage_key":"key"}],
+    "kwargs": {},
+    "io": [
+      {"args":["hiob-artifacts"],"call":"storage.from_","kwargs":{},"return":{"$fixture":"bucket"}},
+      {"args":["key"],"call":"bucket.download","kwargs":{},"return":{"$bytes":[98,121,116,101,115]}}
+    ],
+    "return": "277089d91c0bdf4f2e6862ba7e4a07605119431f5d13f726dd352b06f1b206a9"
+  },
+  {
+    "case": "test_register_library_policy_validation_and_failures",
+    "module": "storage",
+    "function": "register_asset_library_item",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"artifact":{"bytes":10,"id":"a","mime":"image/png","sha256":"h","storage_key":"key"},"attributes":{"scope":"global"},"category":"proof","kind":"image","reuse_scope":"public","role_code":"social-proof","run_id":"r","source":"ai","tags":["brand:viewok","role:social-proof","scope:global","source:ai"]},
+    "io": [
+      {"args":[{"$fixture":"client"},"viewok"],"call":"hook._brand_sibling_sha256s","kwargs":{},"return":{"$set":["h"]}},
+      {"args":["asset_library_item"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"artifact_id":"a","attributes":{"image_reuse_policy":"no_global_reuse","needs_human":true,"needs_human_code":"proof_is_brand_asset","needs_human_reason":"social proof is byte-identical to an existing brand logo/product asset — not a real review/testimonial","scope":"project"},"bytes":10,"category":"proof","duration_ms":null,"height":null,"kind":"image","license":null,"mime":"image/png","preview_text":null,"provider":null,"provider_model":null,"reuse_scope":"project","role_code":"social-proof","run_id":"r","sha256":"h","source":"ai","storage":"supabase","storage_key":"key","tags":["brand:viewok","role:social-proof","source:ai"],"thumbnail_key":null,"title":null,"width":null}],"call":"query.upsert","kwargs":{"on_conflict":"storage,storage_key"},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"library"}]}}
+    ],
+    "return": {"id":"library"}
+  },
+  {
+    "case": "test_register_library_policy_validation_and_failures",
+    "module": "storage",
+    "function": "register_asset_library_item",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"artifact":{"bytes":10,"id":"a","mime":"image/png","sha256":"h","storage_key":"key"},"kind":"text","run_id":null,"source":"upload"},
+    "io": [
+      {"args":["asset_library_item"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"artifact_id":"a","attributes":{},"bytes":10,"duration_ms":null,"height":null,"kind":"text","license":null,"mime":"image/png","preview_text":null,"provider":null,"provider_model":null,"reuse_scope":"workspace","run_id":null,"sha256":"h","source":"upload","storage":"supabase","storage_key":"key","tags":[],"thumbnail_key":null,"title":null,"width":null}],"call":"query.upsert","kwargs":{"on_conflict":"storage,storage_key"},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": null
+  },
+  {
+    "case": "test_register_library_policy_validation_and_failures",
+    "module": "storage",
+    "function": "register_asset_library_item",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"artifact":{"bytes":10,"id":"a","mime":"image/png","sha256":"h","storage_key":"key"},"attributes":{},"kind":"image","reuse_scope":"project","run_id":null,"source":"generated"},
+    "io": [
+      {"args":["asset_library_item"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"artifact_id":"a","attributes":{"image_reuse_policy":"no_global_reuse"},"bytes":10,"duration_ms":null,"height":null,"kind":"image","license":null,"mime":"image/png","preview_text":null,"provider":null,"provider_model":null,"reuse_scope":"project","run_id":null,"sha256":"h","source":"generated","storage":"supabase","storage_key":"key","tags":[],"thumbnail_key":null,"title":null,"width":null}],"call":"query.upsert","kwargs":{"on_conflict":"storage,storage_key"},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"generated"}]}}
+    ],
+    "return": {"id":"generated"}
+  },
+  {
+    "case": "test_register_library_policy_validation_and_failures",
+    "module": "storage",
+    "function": "register_asset_library_item",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"artifact":{"bytes":10,"id":"a","mime":"image/png","sha256":"h","storage_key":"key"},"attributes":{"source":"upload"},"kind":"audio","run_id":null},
+    "io": [],
+    "return": null
+  },
+  {
+    "case": "test_validate_brand_asset_and_sibling_hashes",
+    "module": "storage",
+    "function": "validate_brand_asset",
+    "settings": {},
+    "args": [],
+    "kwargs": {"bytes_size":1,"kind":"video","role":null},
+    "io": [],
+    "return": {"code":"placeholder_video","ok":false,"reason":"video is only 1 bytes — a near-black/empty placeholder, not real footage"}
+  },
+  {
+    "case": "test_validate_brand_asset_and_sibling_hashes",
+    "module": "storage",
+    "function": "validate_brand_asset",
+    "settings": {},
+    "args": [],
+    "kwargs": {"bytes_size":100000,"duration_ms":1,"kind":"video","role":null},
+    "io": [],
+    "return": {"code":"placeholder_video","ok":false,"reason":"video is only 1ms — too short to be real footage"}
+  },
+  {
+    "case": "test_validate_brand_asset_and_sibling_hashes",
+    "module": "storage",
+    "function": "validate_brand_asset",
+    "settings": {},
+    "args": [],
+    "kwargs": {"bytes_size":100000,"duration_ms":1000,"kind":"video","role":null},
+    "io": [],
+    "return": {"code":null,"ok":true,"reason":null}
+  },
+  {
+    "case": "test_validate_brand_asset_and_sibling_hashes",
+    "module": "storage",
+    "function": "validate_brand_asset",
+    "settings": {},
+    "args": [],
+    "kwargs": {"bytes_size":1,"kind":"image","role":"social_proof","sha256":"h","sibling_asset_sha256s":{"$set":["h"]}},
+    "io": [],
+    "return": {"code":"proof_is_brand_asset","ok":false,"reason":"social proof is byte-identical to an existing brand logo/product asset — not a real review/testimonial"}
+  },
+  {
+    "case": "test_validate_brand_asset_and_sibling_hashes",
+    "module": "storage",
+    "function": "validate_brand_asset",
+    "settings": {},
+    "args": [],
+    "kwargs": {"bytes_size":null,"kind":"image","role":"logo"},
+    "io": [],
+    "return": {"code":null,"ok":true,"reason":null}
+  },
+  {
+    "case": "test_validate_brand_asset_and_sibling_hashes",
+    "module": "storage",
+    "function": "_brand_sibling_sha256s",
+    "settings": {},
+    "args": [{"$fixture":"client"},""],
+    "kwargs": {},
+    "io": [],
+    "return": {"$set":[]}
+  },
+  {
+    "case": "test_validate_brand_asset_and_sibling_hashes",
+    "module": "storage",
+    "function": "_brand_sibling_sha256s",
+    "settings": {},
+    "args": [{"$fixture":"client"},"viewok"],
+    "kwargs": {},
+    "io": [
+      {"args":["asset_library_item"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["sha256, tags"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["tags",["brand:viewok"]],"call":"query.contains","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"sha256":"logo","tags":["role:logo"]},{"sha256":"product","tags":["role:product"]},{"sha256":"other","tags":["role:proof"]},{"sha256":null,"tags":["role:logo"]}]}}
+    ],
+    "return": {"$set":["logo","product"]}
+  },
+  {
+    "case": "test_validate_brand_asset_and_sibling_hashes",
+    "module": "storage",
+    "function": "_brand_sibling_sha256s",
+    "settings": {},
+    "args": [{"$fixture":"client"},"viewok"],
+    "kwargs": {},
+    "io": [],
+    "return": {"$set":[]}
+  },
+  {
+    "case": "test_value_helpers",
+    "module": "role_artifacts",
+    "function": "_as_list",
+    "settings": {},
+    "args": [null],
+    "kwargs": {},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_value_helpers",
+    "module": "role_artifacts",
+    "function": "_as_list",
+    "settings": {},
+    "args": [[1]],
+    "kwargs": {},
+    "io": [],
+    "return": [1]
+  },
+  {
+    "case": "test_value_helpers",
+    "module": "role_artifacts",
+    "function": "_as_list",
+    "settings": {},
+    "args": [1],
+    "kwargs": {},
+    "io": [],
+    "return": [1]
+  },
+  {
+    "case": "test_value_helpers",
+    "module": "role_artifacts",
+    "function": "_stringify",
+    "settings": {},
+    "args": [null],
+    "kwargs": {},
+    "io": [],
+    "return": ""
+  },
+  {
+    "case": "test_value_helpers",
+    "module": "role_artifacts",
+    "function": "_stringify",
+    "settings": {},
+    "args": [" x "],
+    "kwargs": {},
+    "io": [],
+    "return": "x"
+  },
+  {
+    "case": "test_value_helpers",
+    "module": "role_artifacts",
+    "function": "_stringify",
+    "settings": {},
+    "args": [true],
+    "kwargs": {},
+    "io": [],
+    "return": "True"
+  },
+  {
+    "case": "test_value_helpers",
+    "module": "role_artifacts",
+    "function": "_stringify",
+    "settings": {},
+    "args": [{"x":1}],
+    "kwargs": {},
+    "io": [],
+    "return": "{\n  \"x\": 1\n}"
+  },
+  {
+    "case": "test_value_helpers",
+    "module": "role_artifacts",
+    "function": "_stringify",
+    "settings": {},
+    "args": [{"$bad_str":"bad"}],
+    "kwargs": {},
+    "io": [],
+    "return": "bad",
+    "bad_str": true
+  },
+  {
+    "case": "test_value_helpers",
+    "module": "role_artifacts",
+    "function": "_truncate_title",
+    "settings": {},
+    "args": ["a  b",4],
+    "kwargs": {},
+    "io": [],
+    "return": "a b"
+  },
+  {
+    "case": "test_value_helpers",
+    "module": "role_artifacts",
+    "function": "_truncate_title",
+    "settings": {},
+    "args": ["abcdef",4],
+    "kwargs": {},
+    "io": [],
+    "return": "abc…"
+  },
+  {
+    "case": "test_pd_research_marketer_extractors",
+    "module": "role_artifacts",
+    "function": "extract_pd",
+    "settings": {},
+    "args": [{"audience":"swimmers","constraints":["safe",{"x":1}],"goal":"sell"}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"brief","kind":"text","text":"goal: sell\naudience: swimmers\nconstraints:\n  - safe\n  - {\n  \"x\": 1\n}","title":"Brief: sell"}]}]
+  },
+  {
+    "case": "test_pd_research_marketer_extractors",
+    "module": "role_artifacts",
+    "function": "extract_pd",
+    "settings": {},
+    "args": [{"unknown":"value"}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"brief","kind":"text","text":"{\n  \"unknown\": \"value\"\n}","title":"Brief: brief"}]}]
+  },
+  {
+    "case": "test_pd_research_marketer_extractors",
+    "module": "role_artifacts",
+    "function": "extract_researcher",
+    "settings": {},
+    "args": [{"hooks":["hook"],"key_facts":["fact",null],"references":["ref"],"risks":["risk"]}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"research","kind":"text","text":"fact","title":"Fact: fact"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"research","kind":"text","text":"ref","title":"Reference: ref"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"hook","kind":"text","text":"hook","title":"Hook candidate: hook"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"notes","kind":"text","text":"risk","title":"Risk: risk"}]}]
+  },
+  {
+    "case": "test_pd_research_marketer_extractors",
+    "module": "role_artifacts",
+    "function": "extract_researcher",
+    "settings": {},
+    "args": [{"hooks":[null],"key_facts":[null],"references":[null],"risks":[null]}],
+    "kwargs": {},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_pd_research_marketer_extractors",
+    "module": "role_artifacts",
+    "function": "extract_marketer",
+    "settings": {},
+    "args": [{"arc":["start","finish"],"cta":"buy","hook":"hook","value_prop_one_liner":"value"}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"hook","kind":"text","text":"hook","title":"Hook: hook"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"hook","kind":"text","text":"value","title":"Value prop: value"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"hook","kind":"text","text":"buy","title":"CTA: buy"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"notes","kind":"text","text":"Arc:\n  1. start\n  2. finish","title":"Emotional arc"}]}]
+  },
+  {
+    "case": "test_pd_research_marketer_extractors",
+    "module": "role_artifacts",
+    "function": "extract_marketer",
+    "settings": {},
+    "args": [{"arc":[]}],
+    "kwargs": {},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_script_visual_sound_editor_extractors",
+    "module": "role_artifacts",
+    "function": "extract_scriptwriter",
+    "settings": {},
+    "args": [{"alternates":["alt",null],"notes":["note",2]}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"notes","kind":"text","text":"note\n2","title":"Scriptwriter notes"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":{"beat_index":0,"is_alternate":true},"category":"script","kind":"text","text":"alt","title":"Alt line 0: alt"}]}]
+  },
+  {
+    "case": "test_script_visual_sound_editor_extractors",
+    "module": "role_artifacts",
+    "function": "extract_scriptwriter",
+    "settings": {},
+    "args": [{"alternates":[],"notes":[]}],
+    "kwargs": {},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_script_visual_sound_editor_extractors",
+    "module": "role_artifacts",
+    "function": "extract_art_director",
+    "settings": {},
+    "args": [{"prompts":["p",null],"style_bible":{"mood":"blue"}}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"style","kind":"template","text":"{\n  \"mood\": \"blue\"\n}","title":"Style bible"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":{"beat_index":0,"is_prompt":true},"category":"visual","kind":"text","text":"p","title":"Visual prompt 0: p"}]}]
+  },
+  {
+    "case": "test_script_visual_sound_editor_extractors",
+    "module": "role_artifacts",
+    "function": "extract_art_director",
+    "settings": {},
+    "args": [{"prompts":["p"]}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":{"beat_index":0,"is_prompt":true},"category":"visual","kind":"text","text":"p","title":"Visual prompt 0: p"}]}]
+  },
+  {
+    "case": "test_script_visual_sound_editor_extractors",
+    "module": "role_artifacts",
+    "function": "extract_sound_designer",
+    "settings": {},
+    "args": [{"music_bpm":120,"music_vibe":"bright","sfx_cues":["bad",{"beat":1,"cue":"pop"},{"cue":"whoosh"},{"cue":null}]}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"music","kind":"text","text":"vibe: bright\nbpm: 120","title":"Music plan"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":{"beat_index":1,"is_cue":true},"category":"sfx","kind":"text","text":"pop","title":"SFX @ beat 1: pop"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":{"beat_index":null,"is_cue":true},"category":"sfx","kind":"text","text":"whoosh","title":"SFX: whoosh"}]}]
+  },
+  {
+    "case": "test_script_visual_sound_editor_extractors",
+    "module": "role_artifacts",
+    "function": "extract_sound_designer",
+    "settings": {},
+    "args": [{"sfx_cues":[]}],
+    "kwargs": {},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_script_visual_sound_editor_extractors",
+    "module": "role_artifacts",
+    "function": "extract_editor",
+    "settings": {},
+    "args": [{"cuts":["bad",{"beat":0,"duration_ms":10,"transition":"cut"},{"beat":1,"transition":"fade"}],"notes":["tight"]}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"cuts","kind":"text","text":"beat 0: cut (10ms)\nbeat 1: fade","title":"Cut sheet"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"notes","kind":"text","text":"tight","title":"Editor notes"}]}]
+  },
+  {
+    "case": "test_script_visual_sound_editor_extractors",
+    "module": "role_artifacts",
+    "function": "extract_editor",
+    "settings": {},
+    "args": [{"cuts":["bad"],"notes":[]}],
+    "kwargs": {},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_script_visual_sound_editor_extractors",
+    "module": "role_artifacts",
+    "function": "extract_editor",
+    "settings": {},
+    "args": [{"notes":["note"]}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"notes","kind":"text","text":"note","title":"Editor notes"}]}]
+  },
+  {
+    "case": "test_qa_and_team_leader_extractors",
+    "module": "role_artifacts",
+    "function": "extract_qa",
+    "settings": {},
+    "args": [{"blockers":["b"],"passed":false,"score":9,"warnings":["w"]}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"qa","kind":"text","text":"score: 9\npassed: False\nblockers:\n  - b\nwarnings:\n  - w","title":"QA report (score 9)"}]}]
+  },
+  {
+    "case": "test_qa_and_team_leader_extractors",
+    "module": "role_artifacts",
+    "function": "extract_qa",
+    "settings": {},
+    "args": [{"misc":1}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"qa","kind":"text","text":"{\n  \"misc\": 1\n}","title":"QA report (score ?)"}]}]
+  },
+  {
+    "case": "test_qa_and_team_leader_extractors",
+    "module": "role_artifacts",
+    "function": "extract_team_leader",
+    "settings": {},
+    "args": [{"expected_artifacts":[{"role":"pd"}],"reasoning":"because","risks":["late"],"selected_roles":["pd"]}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"team","kind":"text","text":"reasoning: because\nselected_roles: [\n  \"pd\"\n]\nexpected_artifacts:\n  - {\n  \"role\": \"pd\"\n}\nrisks:\n  - late","title":"Team formation"}]}]
+  },
+  {
+    "case": "test_qa_and_team_leader_extractors",
+    "module": "role_artifacts",
+    "function": "extract_team_leader",
+    "settings": {},
+    "args": [{"misc":1}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"team","kind":"text","text":"{\n  \"misc\": 1\n}","title":"Team formation"}]}]
+  },
+  {
+    "case": "test_ensure_meta_slot_paths",
+    "module": "role_artifacts",
+    "function": "_ensure_meta_slot",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r","pd"],
+    "kwargs": {},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track","effect"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["attributes",{"kind":"role_meta","role_code":"pd"}],"call":"query.contains","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"existing"}]}}
+    ],
+    "return": "existing"
+  },
+  {
+    "case": "test_ensure_meta_slot_paths",
+    "module": "role_artifacts",
+    "function": "_ensure_meta_slot",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r","pd"],
+    "kwargs": {},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track","effect"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["attributes",{"kind":"role_meta","role_code":"pd"}],"call":"query.contains","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","old schema"]},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"kind":"role_meta","role_code":"pd"},"beat_index":null,"end_ms":1,"run_id":"r","start_ms":0,"track":"effect"}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"inserted"}]}}
+    ],
+    "return": "inserted"
+  },
+  {
+    "case": "test_ensure_meta_slot_paths",
+    "module": "role_artifacts",
+    "function": "_ensure_meta_slot",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r","pd"],
+    "kwargs": {},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track","effect"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["attributes",{"kind":"role_meta","role_code":"pd"}],"call":"query.contains","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"kind":"role_meta","role_code":"pd"},"beat_index":null,"end_ms":1,"run_id":"r","start_ms":0,"track":"effect"}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": null
+  },
+  {
+    "case": "test_ensure_meta_slot_paths",
+    "module": "role_artifacts",
+    "function": "_ensure_meta_slot",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r","pd"],
+    "kwargs": {},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track","effect"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["attributes",{"kind":"role_meta","role_code":"pd"}],"call":"query.contains","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"kind":"role_meta","role_code":"pd"},"beat_index":null,"end_ms":1,"run_id":"r","start_ms":0,"track":"effect"}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","insert"]}
+    ],
+    "return": null
+  },
+  {
+    "case": "test_backfill_role_category_paths",
+    "module": "role_artifacts",
+    "function": "_backfill_role_category",
+    "settings": {},
+    "args": [{"$fixture":"client"},{"attributes":{"x":1},"category":"brief","id":"a","role_code":"pd"}],
+    "kwargs": {"attrs":{"x":1},"category":"brief","role_code":"pd"},
+    "io": [],
+    "return": {"attributes":{"x":1},"category":"brief","id":"a","role_code":"pd"}
+  },
+  {
+    "case": "test_backfill_role_category_paths",
+    "module": "role_artifacts",
+    "function": "_backfill_role_category",
+    "settings": {},
+    "args": [{"$fixture":"client"},{"id":"a"}],
+    "kwargs": {"attrs":{"x":1},"category":"brief","role_code":"pd"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"x":1},"category":"brief","role_code":"pd"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","a"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"category":"brief","id":"a","role_code":"pd"}]}}
+    ],
+    "return": {"category":"brief","id":"a","role_code":"pd"}
+  },
+  {
+    "case": "test_backfill_role_category_paths",
+    "module": "role_artifacts",
+    "function": "_backfill_role_category",
+    "settings": {},
+    "args": [{"$fixture":"client"},{"attributes":{"old":1},"id":"a","role_code":"pd"}],
+    "kwargs": {"attrs":{"new":2},"category":"brief","role_code":"pd"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"new":2,"old":1},"category":"brief"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","a"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","columns"]},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"new":2,"old":1}}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","a"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {"attributes":{"new":2,"old":1},"category":"brief","id":"a","role_code":"pd"}
+  },
+  {
+    "case": "test_backfill_role_category_paths",
+    "module": "role_artifacts",
+    "function": "_backfill_role_category",
+    "settings": {},
+    "args": [{"$fixture":"client"},{"id":"a"}],
+    "kwargs": {"attrs":{},"category":"brief","role_code":"pd"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"category":"brief","role_code":"pd"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","a"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","columns"]},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{}}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","a"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","again"]}
+    ],
+    "return": {"attributes":{},"category":"brief","id":"a","role_code":"pd"}
+  },
+  {
+    "case": "test_backfill_role_category_paths",
+    "module": "role_artifacts",
+    "function": "_backfill_role_category",
+    "settings": {},
+    "args": [{"$fixture":"client"},{"attributes":{"old":1},"category":"brief","id":"a","role_code":"pd"}],
+    "kwargs": {"attrs":{"new":2},"category":"brief","role_code":"pd"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"new":2,"old":1}}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","a"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {"attributes":{"new":2,"old":1},"category":"brief","id":"a","role_code":"pd"}
+  },
+  {
+    "case": "test_insert_text_artifact_select_fallbacks",
+    "module": "role_artifacts",
+    "function": "_insert_text_artifact",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attributes":{"beat":1},"category":"brief","kind":"text","role_code":"pd","run_id":"r","source_call_id":"call","text":"hello","title":"title"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, storage, storage_key, sha256, mime, bytes, duration_ms, width, height, preview_text, attributes, role_code, category"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["sha256","2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"a","mime":"text/plain","sha256":"h","storage_key":"k"}]}},
+      {"args":[{"$fixture":"client"},{"id":"a","mime":"text/plain","sha256":"h","storage_key":"k"}],"call":"hook._backfill_role_category","kwargs":{"attrs":{"beat":1,"category":"brief","role_code":"pd","source_call_id":"call","title":"title"},"category":"brief","role_code":"pd"},"return":{"filled":true,"id":"a","mime":"text/plain","sha256":"h","storage_key":"k"}},
+      {"args":[{"$fixture":"client"}],"call":"hook.register_asset_library_item","kwargs":{"artifact":{"filled":true,"id":"a","mime":"text/plain","sha256":"h","storage_key":"k"},"attributes":{"beat":1,"category":"brief","kind":"text","role_code":"pd","source_call_id":"call","title":"title"},"kind":"text","preview_text":"hello","run_id":"r","source":"ai","title":"title"},"return":null},
+      {"args":["asset_library_item"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"category":"brief","role_code":"pd"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["artifact_id","a"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {"filled":true,"id":"a","mime":"text/plain","sha256":"h","storage_key":"k"}
+  },
+  {
+    "case": "test_insert_text_artifact_select_fallbacks",
+    "module": "role_artifacts",
+    "function": "_insert_text_artifact",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attributes":null,"category":"brief","kind":"text","role_code":"pd","run_id":"r","source_call_id":null,"text":"hello","title":"title"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, storage, storage_key, sha256, mime, bytes, duration_ms, width, height, preview_text, attributes, role_code, category"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["sha256","2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","new columns"]},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, storage, storage_key, sha256, mime, bytes, duration_ms, width, height, preview_text, attributes"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["sha256","2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"legacy","mime":"text/plain","sha256":"h","storage_key":"k"}]}},
+      {"args":[{"$fixture":"client"},{"id":"legacy","mime":"text/plain","sha256":"h","storage_key":"k"}],"call":"hook._backfill_role_category","kwargs":{"attrs":{"category":"brief","role_code":"pd","source_call_id":null,"title":"title"},"category":"brief","role_code":"pd"},"return":{"filled":true,"id":"legacy","mime":"text/plain","sha256":"h","storage_key":"k"}},
+      {"args":[{"$fixture":"client"}],"call":"hook.register_asset_library_item","kwargs":{"artifact":{"filled":true,"id":"legacy","mime":"text/plain","sha256":"h","storage_key":"k"},"attributes":{"category":"brief","kind":"text","role_code":"pd","source_call_id":null,"title":"title"},"kind":"text","preview_text":"hello","run_id":"r","source":"ai","title":"title"},"return":null},
+      {"args":["asset_library_item"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"category":"brief","role_code":"pd"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["artifact_id","legacy"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","old library"]}
+    ],
+    "return": {"filled":true,"id":"legacy","mime":"text/plain","sha256":"h","storage_key":"k"}
+  },
+  {
+    "case": "test_insert_text_artifact_select_fallbacks",
+    "module": "role_artifacts",
+    "function": "_insert_text_artifact",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attributes":null,"category":"brief","kind":"text","role_code":"pd","run_id":"r","source_call_id":null,"text":"hello","title":"title"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, storage, storage_key, sha256, mime, bytes, duration_ms, width, height, preview_text, attributes, role_code, category"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["sha256","2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","one"]},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, storage, storage_key, sha256, mime, bytes, duration_ms, width, height, preview_text, attributes"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["sha256","2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","two"]},
+      {"args":[{"$fixture":"client"}],"call":"hook._insert_artifact_resilient","kwargs":{"attrs":{"category":"brief","role_code":"pd","source_call_id":null,"title":"title"},"payload":{"attributes":{"category":"brief","role_code":"pd","source_call_id":null,"title":"title"},"bytes":5,"category":"brief","mime":"text/plain","preview_text":"hello","role_code":"pd","run_id":"r","sha256":"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824","source":"ai","storage":"inline","storage_key":"inline:role/pd/2cf24dba5fb0a30e26e83b2a","text_content":"hello","version":1},"role_code":"pd","run_id":"r"},"return":{"id":"new","mime":"text/plain","sha256":"h","storage_key":"k"}},
+      {"args":[{"$fixture":"client"}],"call":"hook.register_asset_library_item","kwargs":{"artifact":{"id":"new","mime":"text/plain","sha256":"h","storage_key":"k"},"attributes":{"category":"brief","kind":"text","role_code":"pd","source_call_id":null,"title":"title"},"kind":"text","preview_text":"hello","run_id":"r","source":"ai","title":"title"},"return":null},
+      {"args":["asset_library_item"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"category":"brief","role_code":"pd"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["artifact_id","new"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {"id":"new","mime":"text/plain","sha256":"h","storage_key":"k"}
+  },
+  {
+    "case": "test_insert_text_artifact_select_fallbacks",
+    "module": "role_artifacts",
+    "function": "_insert_text_artifact",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attributes":null,"category":"brief","kind":"text","role_code":"pd","run_id":"r","source_call_id":null,"text":"hello","title":"title"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, storage, storage_key, sha256, mime, bytes, duration_ms, width, height, preview_text, attributes, role_code, category"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["sha256","2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":[{"$fixture":"client"}],"call":"hook._insert_artifact_resilient","kwargs":{"attrs":{"category":"brief","role_code":"pd","source_call_id":null,"title":"title"},"payload":{"attributes":{"category":"brief","role_code":"pd","source_call_id":null,"title":"title"},"bytes":5,"category":"brief","mime":"text/plain","preview_text":"hello","role_code":"pd","run_id":"r","sha256":"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824","source":"ai","storage":"inline","storage_key":"inline:role/pd/2cf24dba5fb0a30e26e83b2a","text_content":"hello","version":1},"role_code":"pd","run_id":"r"},"return":null}
+    ],
+    "return": null
+  },
+  {
+    "case": "test_insert_artifact_resilient_all_passes",
+    "module": "role_artifacts",
+    "function": "_insert_artifact_resilient",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attrs":{},"payload":{"attributes":{},"category":"brief","role_code":"pd"},"role_code":"pd","run_id":"r"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"category":"brief","role_code":"pd","slot_id":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"first"}]}}
+    ],
+    "return": {"id":"first"}
+  },
+  {
+    "case": "test_insert_artifact_resilient_all_passes",
+    "module": "role_artifacts",
+    "function": "_insert_artifact_resilient",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attrs":{},"payload":{"attributes":{},"category":"brief","role_code":"pd"},"role_code":"pd","run_id":"r"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"category":"brief","role_code":"pd","slot_id":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","slot needed"]},
+      {"args":[{"$fixture":"client"},"r","pd"],"call":"hook._ensure_meta_slot","kwargs":{},"return":"slot"},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"category":"brief","role_code":"pd","slot_id":"slot"}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"second"}]}}
+    ],
+    "return": {"id":"second"}
+  },
+  {
+    "case": "test_insert_artifact_resilient_all_passes",
+    "module": "role_artifacts",
+    "function": "_insert_artifact_resilient",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attrs":{"x":1},"payload":{"attributes":{},"category":"brief","role_code":"pd"},"role_code":"pd","run_id":"r"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"category":"brief","role_code":"pd","slot_id":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","first"]},
+      {"args":[{"$fixture":"client"},"r","pd"],"call":"hook._ensure_meta_slot","kwargs":{},"return":"slot"},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"category":"brief","role_code":"pd","slot_id":"slot"}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","second"]},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"fallback_columns":true,"x":1},"slot_id":"slot"}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"legacy"}]}}
+    ],
+    "return": {"id":"legacy"}
+  },
+  {
+    "case": "test_insert_artifact_resilient_all_passes",
+    "module": "role_artifacts",
+    "function": "_insert_artifact_resilient",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attrs":{},"payload":{"attributes":{},"category":"brief","role_code":"pd"},"role_code":"pd","run_id":"r"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"category":"brief","role_code":"pd","slot_id":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","first"]},
+      {"args":[{"$fixture":"client"},"r","pd"],"call":"hook._ensure_meta_slot","kwargs":{},"return":null},
+      {"args":[{"$fixture":"client"},"r","pd"],"call":"hook._ensure_meta_slot","kwargs":{},"return":"retry-slot"},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"fallback_columns":true},"slot_id":"retry-slot"}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"retry"}]}}
+    ],
+    "return": {"id":"retry"}
+  },
+  {
+    "case": "test_insert_artifact_resilient_all_passes",
+    "module": "role_artifacts",
+    "function": "_insert_artifact_resilient",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attrs":{},"payload":{"attributes":{},"category":"brief","role_code":"pd"},"role_code":"pd","run_id":"r"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"category":"brief","role_code":"pd","slot_id":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","first"]},
+      {"args":[{"$fixture":"client"},"r","pd"],"call":"hook._ensure_meta_slot","kwargs":{},"return":null},
+      {"args":[{"$fixture":"client"},"r","pd"],"call":"hook._ensure_meta_slot","kwargs":{},"return":null},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"fallback_columns":true},"slot_id":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","last"]}
+    ],
+    "return": null
+  },
+  {
+    "case": "test_insert_artifact_resilient_all_passes",
+    "module": "role_artifacts",
+    "function": "_insert_artifact_resilient",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attrs":{},"payload":{"attributes":{},"category":"brief","role_code":"pd"},"role_code":"pd","run_id":"r"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"category":"brief","role_code":"pd","slot_id":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","first"]},
+      {"args":[{"$fixture":"client"},"r","pd"],"call":"hook._ensure_meta_slot","kwargs":{},"return":null},
+      {"args":[{"$fixture":"client"},"r","pd"],"call":"hook._ensure_meta_slot","kwargs":{},"return":null},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"fallback_columns":true},"slot_id":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","last"]}
+    ],
+    "return": null
+  },
+  {
+    "case": "test_materialize_role_outputs_terminal_paths",
+    "module": "role_artifacts",
+    "function": "materialize_role_outputs",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"call_id":null,"output":null,"role_code":"pd","run_id":"r"},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_materialize_role_outputs_terminal_paths",
+    "module": "role_artifacts",
+    "function": "materialize_role_outputs",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"call_id":null,"output":{"x":1},"role_code":"unknown","run_id":"r"},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_materialize_role_outputs_terminal_paths",
+    "module": "role_artifacts",
+    "function": "materialize_role_outputs",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"call_id":null,"output":{"x":1},"role_code":"broken","run_id":"r"},
+    "io": [
+      {"args":[{"x":1}],"call":"extract.broken","kwargs":{},"raises":["RuntimeError","bad"]}
+    ],
+    "return": []
+  },
+  {
+    "case": "test_materialize_role_outputs_terminal_paths",
+    "module": "role_artifacts",
+    "function": "materialize_role_outputs",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"call_id":"c","output":{"x":1},"role_code":"custom","run_id":"r"},
+    "io": [
+      {"args":[{"x":1}],"call":"extract.custom","kwargs":{},"return":[{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"notes","kind":"text","text":"","title":"empty"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"notes","kind":"text","text":"one","title":"one"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"notes","kind":"text","text":"two","title":"two"}]},{"$dataclass":["hiob_platform.role_artifacts","RoleArtifact",{"attributes":null,"category":"notes","kind":"text","text":"three","title":"three"}]}]},
+      {"args":[{"$fixture":"client"}],"call":"hook._insert_text_artifact","kwargs":{"attributes":null,"category":"notes","kind":"text","role_code":"custom","run_id":"r","source_call_id":"c","text":"one","title":"one"},"return":{"id":"one"}},
+      {"args":[{"$fixture":"client"}],"call":"hook._insert_text_artifact","kwargs":{"attributes":null,"category":"notes","kind":"text","role_code":"custom","run_id":"r","source_call_id":"c","text":"two","title":"two"},"return":null},
+      {"args":[{"$fixture":"client"}],"call":"hook._insert_text_artifact","kwargs":{"attributes":null,"category":"notes","kind":"text","role_code":"custom","run_id":"r","source_call_id":"c","text":"three","title":"three"},"raises":["RuntimeError","write"]}
+    ],
+    "return": [{"id":"one"}]
+  },
+  {
+    "case": "test_expected_and_actual_diff_normalization",
+    "module": "role_artifacts",
+    "function": "expected_artifacts_from_team_leader",
+    "settings": {},
+    "args": [null],
+    "kwargs": {},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_expected_and_actual_diff_normalization",
+    "module": "role_artifacts",
+    "function": "expected_artifacts_from_team_leader",
+    "settings": {},
+    "args": [{"expected_artifacts":"bad"}],
+    "kwargs": {},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_expected_and_actual_diff_normalization",
+    "module": "role_artifacts",
+    "function": "expected_artifacts_from_team_leader",
+    "settings": {},
+    "args": [{"expected_artifacts":["bad",{"category":"","role":""},{"count":"2","role":" pd "},{"category":"qa","count":null},{"category":"notes","count":"bad"},{"count":0,"role":"editor"}]}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"category":null,"count":2,"role":"pd"},{"category":"qa","count":1,"role":null},{"category":"notes","count":1,"role":null},{"category":null,"count":1,"role":"editor"}]
+  },
+  {
+    "case": "test_expected_and_actual_diff_normalization",
+    "module": "role_artifacts",
+    "function": "diff_expected_vs_actual",
+    "settings": {},
+    "args": [[{"category":null,"count":2,"role":"pd"},{"category":"qa","count":1,"role":null},{"category":"notes","count":1,"role":null},{"category":null,"count":1,"role":"editor"}],[{"category":"brief","role_code":"pd"},{"attributes":{"category":"qa","role_code":"pd"}},{"attributes":{}}]],
+    "kwargs": {},
+    "io": [],
+    "return": [{"category":"notes","count":1,"have":0,"missing":1,"role":null},{"category":null,"count":1,"have":0,"missing":1,"role":"editor"}]
+  },
+  {
+    "case": "test_latest_art_director_output_all_shapes",
+    "module": "agent_outputs",
+    "function": "_latest_art_director_output",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["agent_team"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_latest_art_director_output_all_shapes",
+    "module": "agent_outputs",
+    "function": "_latest_art_director_output",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["agent_team"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"t"}]}},
+      {"args":["agent_call"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, output"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["team_id","t"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["role_code","art_director"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["status","ok"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["step_index"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_latest_art_director_output_all_shapes",
+    "module": "agent_outputs",
+    "function": "_latest_art_director_output",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["agent_team"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"t"}]}},
+      {"args":["agent_call"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, output"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["team_id","t"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["role_code","art_director"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["status","ok"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["step_index"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"c","output":{"shot":1}}]}}
+    ],
+    "return": {"_call_id":"c","shot":1}
+  },
+  {
+    "case": "test_latest_art_director_output_all_shapes",
+    "module": "agent_outputs",
+    "function": "_latest_art_director_output",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["agent_team"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"t"}]}},
+      {"args":["agent_call"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, output"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["team_id","t"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["role_code","art_director"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["status","ok"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["step_index"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"c","output":"bad"}]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_pronunciation_normalization[Hi-Ob REELS OECD 405-\\ud788\\uc635 \\ub9b4\\uc2a4 \\uc624\\uc774\\uc2dc\\ub514 \\uc0ac\\ubc31\\uc624]",
+    "module": "pronunciation",
+    "function": "normalize_korean_pronunciation",
+    "settings": {},
+    "args": ["Hi-Ob REELS OECD 405"],
+    "kwargs": {},
+    "io": [],
+    "return": "히옵 릴스 오이시디 사백오"
+  },
+  {
+    "case": "test_pronunciation_normalization[CTA \\ubb38\\uc758-\\uc9c0\\uae08 \\ubb38\\uc758 \\ubb38\\uc758]",
+    "module": "pronunciation",
+    "function": "normalize_korean_pronunciation",
+    "settings": {},
+    "args": ["CTA 문의"],
+    "kwargs": {},
+    "io": [],
+    "return": "지금 문의 문의"
+  },
+  {
+    "case": "test_pronunciation_normalization[CTA \\ub4f1\\ub85d-\\uc9c0\\uae08 \\uc2e0\\uccad \\ub4f1\\ub85d]",
+    "module": "pronunciation",
+    "function": "normalize_korean_pronunciation",
+    "settings": {},
+    "args": ["CTA 등록"],
+    "kwargs": {},
+    "io": [],
+    "return": "지금 신청 등록"
+  },
+  {
+    "case": "test_pronunciation_normalization[10\\ucd08 2\\uac1c 21\\uba85 3\\uac1c\\uc6d4 50%-\\uc2ed\\ucd08 \\ub450 \\uac1c \\uc774\\uc2ed\\uc77c \\uba85 \\uc0bc\\uac1c\\uc6d4 \\uc624\\uc2ed\\ud37c\\uc13c\\ud2b8]",
+    "module": "pronunciation",
+    "function": "normalize_korean_pronunciation",
+    "settings": {},
+    "args": ["10초 2개 21명 3개월 50%"],
+    "kwargs": {},
+    "io": [],
+    "return": "십초 두 개 이십일 명 삼개월 오십퍼센트"
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "has_ascii_alpha",
+    "settings": {},
+    "args": ["ABC"],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "has_ascii_alpha",
+    "settings": {},
+    "args": [""],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "unknown_ascii_terms",
+    "settings": {},
+    "args": ["Beta alpha Beta"],
+    "kwargs": {},
+    "io": [],
+    "return": ["Beta","alpha"]
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_override_pairs",
+    "settings": {},
+    "args": [null],
+    "kwargs": {},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_override_pairs",
+    "settings": {},
+    "args": ["bad"],
+    "kwargs": {},
+    "io": [],
+    "return": []
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_override_pairs",
+    "settings": {},
+    "args": [{"":"x","A":"에이"}],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$tuple":["A","에이"]}]
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_override_pairs",
+    "settings": {},
+    "args": [[{"replacement":"긴말","source":"Long term"},{"from":"B","to":"비"},{"pronunciation":"바꿈","term":"한글"},"ignored"]],
+    "kwargs": {},
+    "io": [],
+    "return": [{"$tuple":["Long term","긴말"]},{"$tuple":["한글","바꿈"]},{"$tuple":["B","비"]}]
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_apply_overrides",
+    "settings": {},
+    "args": ["A AB 한글",{"A":"에이","한글":"바꿈"}],
+    "kwargs": {},
+    "io": [],
+    "return": "에이 AB 바꿈"
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "normalize_korean_pronunciation",
+    "settings": {},
+    "args": ["API",{"API":"에이피아이"}],
+    "kwargs": {},
+    "io": [],
+    "return": "에이피아이"
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "sino_reading",
+    "settings": {},
+    "args": [0],
+    "kwargs": {},
+    "io": [],
+    "return": "영"
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "sino_reading",
+    "settings": {},
+    "args": [100010001],
+    "kwargs": {},
+    "io": [],
+    "return": "억만일"
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "native_reading",
+    "settings": {},
+    "args": [20],
+    "kwargs": {},
+    "io": [],
+    "return": "스무"
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "native_reading",
+    "settings": {},
+    "args": [12],
+    "kwargs": {},
+    "io": [],
+    "return": "열두"
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "native_reading",
+    "settings": {},
+    "args": [21],
+    "kwargs": {},
+    "io": [],
+    "return": "이십일"
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "tts_numeral_reading",
+    "settings": {},
+    "args": [""],
+    "kwargs": {},
+    "io": [],
+    "return": ""
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_parse_hangul_number",
+    "settings": {},
+    "args": ["한"],
+    "kwargs": {},
+    "io": [],
+    "return": 1
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_parse_hangul_number",
+    "settings": {},
+    "args": ["스물"],
+    "kwargs": {},
+    "io": [],
+    "return": 20
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_parse_hangul_number",
+    "settings": {},
+    "args": ["스물세"],
+    "kwargs": {},
+    "io": [],
+    "return": 23
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_parse_hangul_number",
+    "settings": {},
+    "args": ["열"],
+    "kwargs": {},
+    "io": [],
+    "return": 10
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_parse_hangul_number",
+    "settings": {},
+    "args": ["열두"],
+    "kwargs": {},
+    "io": [],
+    "return": 12
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_parse_hangul_number",
+    "settings": {},
+    "args": ["십이"],
+    "kwargs": {},
+    "io": [],
+    "return": 12
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_parse_hangul_number",
+    "settings": {},
+    "args": ["?"],
+    "kwargs": {},
+    "io": [],
+    "return": null
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "_parse_hangul_number",
+    "settings": {},
+    "args": [""],
+    "kwargs": {},
+    "io": [],
+    "return": null
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "caption_numerals_to_digits",
+    "settings": {},
+    "args": ["열초 천팔백개"],
+    "kwargs": {},
+    "io": [],
+    "return": "10초 1800개"
+  },
+  {
+    "case": "test_pronunciation_helpers_and_override_shapes",
+    "module": "pronunciation",
+    "function": "normalize_script_lines",
+    "settings": {},
+    "args": [[" 10초 "]],
+    "kwargs": {},
+    "io": [],
+    "return": ["십초"]
+  },
+  {
+    "case": "test_render_gate_all_terminal_shapes",
+    "module": "render_gate",
+    "function": "check_run_render_ready",
+    "settings": {},
+    "args": [{"$fixture":"client"},"empty"],
+    "kwargs": {},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, track, beat_index, current_artifact_id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","empty"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {"$dataclass":["hiob_platform.render_gate","RenderReadiness",{"ok":false,"violations":{"$tuple":["run empty slot 0개"]},"warnings":{"$tuple":[]}}]}
+  },
+  {
+    "case": "test_render_gate_all_terminal_shapes",
+    "module": "render_gate",
+    "function": "check_run_render_ready",
+    "settings": {},
+    "args": [{"$fixture":"client"},"no-beats"],
+    "kwargs": {},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, track, beat_index, current_artifact_id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","no-beats"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"beat_index":null,"current_artifact_id":"m","track":"music"}]}}
+    ],
+    "return": {"$dataclass":["hiob_platform.render_gate","RenderReadiness",{"ok":false,"violations":{"$tuple":["beat_index 있는 slot 0개"]},"warnings":{"$tuple":[]}}]}
+  },
+  {
+    "case": "test_render_gate_all_terminal_shapes",
+    "module": "render_gate",
+    "function": "check_run_render_ready",
+    "settings": {},
+    "args": [{"$fixture":"client"},"warnings"],
+    "kwargs": {"require_caption_per_beat":true,"require_voice_per_beat":false},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, track, beat_index, current_artifact_id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","warnings"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"beat_index":0,"current_artifact_id":"v","track":"visual"},{"beat_index":0,"current_artifact_id":null,"track":"caption"}]}}
+    ],
+    "return": {"$dataclass":["hiob_platform.render_gate","RenderReadiness",{"ok":true,"violations":{"$tuple":[]},"warnings":{"$tuple":["P13 자막 미결박 비트 [0] (dead air 위험)","음악 트랙 없음"]}}]}
+  },
+  {
+    "case": "test_render_gate_all_terminal_shapes",
+    "module": "render_gate",
+    "function": "check_run_render_ready",
+    "settings": {},
+    "args": [{"$fixture":"client"},"missing-media"],
+    "kwargs": {},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, track, beat_index, current_artifact_id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","missing-media"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"beat_index":0,"current_artifact_id":null,"track":"voice"},{"beat_index":0,"current_artifact_id":"c","track":"caption"},{"beat_index":null,"current_artifact_id":"m","track":"music"}]}}
+    ],
+    "return": {"$dataclass":["hiob_platform.render_gate","RenderReadiness",{"ok":false,"violations":{"$tuple":["P1 보이스 미결박 비트 [0] (음소거 위험)","비주얼 미결박 비트 [0]"]},"warnings":{"$tuple":[]}}]}
+  },
+  {
+    "case": "test_render_gate_all_terminal_shapes",
+    "module": "render_gate",
+    "function": "check_run_render_ready",
+    "settings": {},
+    "args": [{"$fixture":"client"},"complete"],
+    "kwargs": {"require_caption_per_beat":true},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, track, beat_index, current_artifact_id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","complete"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"beat_index":0,"current_artifact_id":"a","track":"voiceover"},{"beat_index":0,"current_artifact_id":"v","track":"visual"},{"beat_index":0,"current_artifact_id":"c","track":"caption"},{"beat_index":null,"current_artifact_id":"m","track":"music"}]}}
+    ],
+    "return": {"$dataclass":["hiob_platform.render_gate","RenderReadiness",{"ok":true,"violations":{"$tuple":[]},"warnings":{"$tuple":[]}}]}
+  }
+]

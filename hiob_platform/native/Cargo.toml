@@ -7,6 +7,19 @@ publish = false
 [lib]
 crate-type = ["cdylib"]
 
+[features]
+default = ["extension"]
+extension = ["pyo3/extension-module"]
+sdk-check = ["pyo3/auto-initialize"]
+
+[[test]]
+name = "sdk"
+required-features = ["sdk-check"]
+
 [dependencies]
-pyo3 = { version = "0.27.2", features = ["abi3-py311", "extension-module"] }
+pyo3 = { version = "0.29", features = ["abi3-py311"] }
 sha2 = "0.10"
+
+[[test]]
+name = "imports"
+required-features = ["sdk-check"]

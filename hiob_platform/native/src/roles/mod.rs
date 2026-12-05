@@ -160,6 +160,7 @@ fn diff_expected_vs_actual<'p>(
 }
 #[pymodule]
 fn role_artifacts(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.role_artifacts")?;
     let py = m.py();
     m.add("json", py.import("json")?)?;
     m.add("Client", py.import("supabase")?.getattr("Client")?)?;

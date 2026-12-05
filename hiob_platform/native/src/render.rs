@@ -109,6 +109,7 @@ fn check_run_render_ready<'p>(
 
 #[pymodule]
 fn render_gate(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.render_gate")?;
     let py = m.py();
     m.add("VOICE_TRACKS", PySet::new(py, ["voiceover", "voice"])?)?;
     m.add("VISUAL_TRACKS", PySet::new(py, ["visual"])?)?;

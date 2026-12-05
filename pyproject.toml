@@ -1,7 +1,7 @@
 [project]
 name = "hiob-platform"
 version = "0.1.0"
-description = "Hiob agent-native video platform SDK (Python) — auth·DB client·spans (폴리레포 substrate)."
+description = "Hiob agent-native video platform SDK (Rust, CPython ABI) — auth·DB client·spans (폴리레포 substrate)."
 requires-python = ">=3.11"
 dependencies = [
   "supabase>=2.18",
@@ -11,18 +11,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "coverage[toml]>=7.10",
   "pip-audit>=2.9",
-  "pytest>=8.4",
 ]
-
-[tool.coverage.run]
-branch = true
-source = ["hiob_platform"]
-
-[tool.coverage.report]
-fail_under = 100
-show_missing = true
 
 [build-system]
 requires = ["setuptools>=68", "setuptools-rust==1.14.0"]
@@ -99,6 +89,12 @@ args = ["--locked"]
 
 [[tool.setuptools-rust.ext-modules]]
 target = "hiob_platform.team"
+path = "hiob_platform/native/Cargo.toml"
+binding = "PyO3"
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_platform.__init__"
 path = "hiob_platform/native/Cargo.toml"
 binding = "PyO3"
 args = ["--locked"]

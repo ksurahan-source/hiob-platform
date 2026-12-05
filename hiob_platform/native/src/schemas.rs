@@ -11,6 +11,7 @@ fn validate_production_job_update<'p>(payload: &Bound<'p, PyDict>) -> PyResult<B
 
 #[pymodule]
 fn schemas(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.setattr("__name__", "hiob_platform.schemas")?;
     let py = m.py();
     let pydantic = py.import("pydantic")?;
     let builtins = py.import("builtins")?;

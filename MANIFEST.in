@@ -2,3 +2,4 @@ include hiob_platform/native/Cargo.toml hiob_platform/native/Cargo.lock
 recursive-include hiob_platform/native/src *.rs
 prune hiob_platform/native/target
 include hiob_platform/native/src/job-status.txt
+recursive-include hiob_platform/native/tests *.rs *.json

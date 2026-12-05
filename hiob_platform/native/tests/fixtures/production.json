@@ -1,0 +1,2128 @@
+[
+  {
+    "case": "test_status_and_script_gate_helpers",
+    "module": "runs",
+    "function": "get_run_script_status",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, script_status"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": null
+  },
+  {
+    "case": "test_status_and_script_gate_helpers",
+    "module": "runs",
+    "function": "get_run_script_status",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, script_status"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"script_status":null}]}}
+    ],
+    "return": null
+  },
+  {
+    "case": "test_status_and_script_gate_helpers",
+    "module": "runs",
+    "function": "get_run_script_status",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, script_status"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"script_status":3}]}}
+    ],
+    "return": "3"
+  },
+  {
+    "case": "test_status_and_script_gate_helpers",
+    "module": "runs",
+    "function": "assert_run_script_gate",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {"operation":"render"},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, script_status"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"script_status":"approved"}]}}
+    ],
+    "return": "approved"
+  },
+  {
+    "case": "test_status_and_script_gate_helpers",
+    "module": "runs",
+    "function": "assert_run_script_gate",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {"allowed":{"$set":["approved"]},"operation":"render"},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, script_status"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "raises": ["RuntimeError","render blocked until script approval (run.script_status=null, allowed=approved)"]
+  },
+  {
+    "case": "test_status_and_script_gate_helpers",
+    "module": "runs",
+    "function": "set_run_script_status",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r","produced"],
+    "kwargs": {},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"script_status":"produced"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"r"}]}}
+    ],
+    "return": {"id":"r"}
+  },
+  {
+    "case": "test_status_and_script_gate_helpers",
+    "module": "runs",
+    "function": "set_run_script_status",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r","produced"],
+    "kwargs": {},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"script_status":"produced"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_status_and_script_gate_helpers",
+    "module": "runs",
+    "function": "_env_flag",
+    "settings": {},
+    "args": [{"X":" TRUE "},"X"],
+    "kwargs": {},
+    "io": [],
+    "return": "true"
+  },
+  {
+    "case": "test_status_and_script_gate_helpers",
+    "module": "runs",
+    "function": "_env_flag",
+    "settings": {},
+    "env": {"X":"ON"},
+    "args": [null,"X"],
+    "kwargs": {},
+    "io": [],
+    "return": "on"
+  },
+  {
+    "case": "test_editor_approval_attribute_shapes",
+    "module": "runs",
+    "function": "assert_editor_approved",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {"env":{}},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, attributes"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":"bad"}]}}
+    ],
+    "raises": ["RuntimeError","compose blocked: editor approval required (EDITOR_APPROVAL_REQUIRED)"]
+  },
+  {
+    "case": "test_editor_approval_attribute_shapes",
+    "module": "runs",
+    "function": "assert_editor_approved",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {"env":{}},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, attributes"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{"editor_approved_at":123}}]}}
+    ],
+    "return": "123"
+  },
+  {
+    "case": "test_production_job_writes_all_payload_shapes",
+    "module": "runs",
+    "function": "update_production_job",
+    "settings": {},
+    "args": [{"$fixture":"client"},null],
+    "kwargs": {"status":"running"},
+    "io": [],
+    "return": {}
+  },
+  {
+    "case": "test_production_job_writes_all_payload_shapes",
+    "module": "runs",
+    "function": "update_production_job",
+    "settings": {},
+    "args": [{"$fixture":"client"},"j"],
+    "kwargs": {"attributes":{"a":1},"error":{"message":"x"},"modal_call_id":"m","span_id":"s","status":"running"},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"a":1},"error":{"message":"x"},"modal_call_id":"m","span_id":"s","started_at":"now()","status":"running","updated_at":"now()"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","j"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"j"}]}}
+    ],
+    "return": {"id":"j"}
+  },
+  {
+    "case": "test_production_job_writes_all_payload_shapes",
+    "module": "runs",
+    "function": "update_production_job",
+    "settings": {},
+    "args": [{"$fixture":"client"},"j"],
+    "kwargs": {"status":"failed"},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"ended_at":"now()","status":"failed","updated_at":"now()"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","j"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_production_job_writes_all_payload_shapes",
+    "module": "runs",
+    "function": "update_production_job",
+    "settings": {},
+    "args": [{"$fixture":"client"},"j"],
+    "kwargs": {"status":"queued"},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"status":"queued","updated_at":"now()"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","j"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_production_job_writes_all_payload_shapes",
+    "module": "runs",
+    "function": "create_production_job",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"kind":"visual","run_id":"r"},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"kind":"visual","run_id":"r","status":"queued","target":{}}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"j"}]}}
+    ],
+    "return": {"id":"j"}
+  },
+  {
+    "case": "test_production_job_writes_all_payload_shapes",
+    "module": "runs",
+    "function": "create_production_job",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"kind":"music","run_id":"r","script_candidate_id":"c","target":{"beat":1}},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"kind":"music","run_id":"r","script_candidate_id":"c","status":"queued","target":{"beat":1}}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"k"}]}}
+    ],
+    "return": {"id":"k"}
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "render_job_patch_after_compose",
+    "settings": {},
+    "args": [{"duration_s":null,"mp4_url":" https://x "}],
+    "kwargs": {},
+    "io": [],
+    "return": {"completed_at":"now()","output_url":"https://x","status":"done"}
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "render_job_patch_after_compose",
+    "settings": {},
+    "args": [null],
+    "kwargs": {},
+    "io": [],
+    "return": {"metadata":{"awaiting_output_url":true,"render_dispatched":null,"snapshot_id":null},"output_url":null,"status":"processing"}
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "render_job_patch_after_compose",
+    "settings": {},
+    "args": [{"duration_s":4}],
+    "kwargs": {},
+    "io": [],
+    "return": {"duration_s":4,"metadata":{"awaiting_output_url":true,"render_dispatched":null,"snapshot_id":null},"output_url":null,"status":"processing"}
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_as_nonneg_int",
+    "settings": {},
+    "args": [-1],
+    "kwargs": {},
+    "io": [],
+    "return": 0
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_as_nonneg_int",
+    "settings": {},
+    "args": ["3"],
+    "kwargs": {},
+    "io": [],
+    "return": 3
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_as_nonneg_int",
+    "settings": {},
+    "args": [{"$object":true}],
+    "kwargs": {},
+    "io": [],
+    "return": 0
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_is_skip_reason_soft_fail",
+    "settings": {},
+    "args": [null],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_is_skip_reason_soft_fail",
+    "settings": {},
+    "args": [false],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_is_skip_reason_soft_fail",
+    "settings": {},
+    "args": [2],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_is_skip_reason_soft_fail",
+    "settings": {},
+    "args": [2.2],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_is_skip_reason_soft_fail",
+    "settings": {},
+    "args": [[]],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_is_skip_reason_soft_fail",
+    "settings": {},
+    "args": [{"$tuple":[]}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_is_skip_reason_soft_fail",
+    "settings": {},
+    "args": [{"x":1}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_is_skip_reason_soft_fail",
+    "settings": {},
+    "args": [true],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_is_skip_reason_soft_fail",
+    "settings": {},
+    "args": [" reason "],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_is_skip_reason_soft_fail",
+    "settings": {},
+    "args": [" "],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "is_visual_worker_success",
+    "settings": {},
+    "args": [null],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "is_visual_worker_success",
+    "settings": {},
+    "args": [{"error":"x"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "is_visual_worker_success",
+    "settings": {},
+    "args": [{"reused":-1,"visuals":"bad"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "is_visual_worker_success",
+    "settings": {},
+    "args": [{}],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_first_work_count",
+    "settings": {},
+    "args": [{}],
+    "kwargs": {},
+    "io": [],
+    "return": 0
+  },
+  {
+    "case": "test_render_patch_and_scalar_predicates",
+    "module": "runs",
+    "function": "_sfx_result_is_success",
+    "settings": {},
+    "args": [{"failed":["x"]}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[None--False]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [null],
+    "kwargs": {"kind":""},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out1--False]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"error":"x"}],
+    "kwargs": {"kind":""},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out2-music-False]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"skip_reason":"empty"}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out3-music-False]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"status":"empty_pool"}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out4-music-False]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"status":"no_candidates"}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out5-music-False]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"skipped":true}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out6-music-False]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"skipped":{"reason":"odd"}}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out7-voiceover-False]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"failed":["x"],"voiceovers":0}],
+    "kwargs": {"kind":"voiceover"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out8-visual-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"failed":["x"],"visuals":1}],
+    "kwargs": {"kind":"visual"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out9-sfx-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"created":1,"failed":["x"]}],
+    "kwargs": {"kind":"sfx"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out10-visual-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{}],
+    "kwargs": {"kind":"visual"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out11-voiceover-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{}],
+    "kwargs": {"kind":"voiceover"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out12-voiceover-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"skipped":[1],"voiceovers":0}],
+    "kwargs": {"kind":"voiceover"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out13-sfx-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{}],
+    "kwargs": {"kind":"sfx"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out14-sfx-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"created":1}],
+    "kwargs": {"kind":"sfx"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out15-sfx-False]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"created":0,"failed":["x"]}],
+    "kwargs": {"kind":"sfx"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out16-sfx-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"created":0,"skipped":[1]}],
+    "kwargs": {"kind":"sfx"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out17-sfx-False]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"created":0}],
+    "kwargs": {"kind":"sfx"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out18-music-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"artifact_id":"a"}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out19-music-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"ok":true}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out20-music-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out21-music-False]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"created":0}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_predicate_matrix[out22-unknown-True]",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"anything":1}],
+    "kwargs": {"kind":"unknown"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_row_predicate_matrix",
+    "module": "runs",
+    "function": "media_job_row_is_clean_success",
+    "settings": {},
+    "args": [null],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_row_predicate_matrix",
+    "module": "runs",
+    "function": "media_job_row_is_clean_success",
+    "settings": {},
+    "args": [{"status":"running"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_row_predicate_matrix",
+    "module": "runs",
+    "function": "media_job_row_is_clean_success",
+    "settings": {},
+    "args": [{"attributes":[],"kind":"music","status":"succeeded"}],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_row_predicate_matrix",
+    "module": "runs",
+    "function": "media_job_row_is_clean_success",
+    "settings": {},
+    "args": [{"attributes":{"skipped":"reason"},"status":"succeeded"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_row_predicate_matrix",
+    "module": "runs",
+    "function": "media_job_row_is_clean_success",
+    "settings": {},
+    "args": [{"attributes":{"skip_reason":"reason"},"status":"succeeded"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_row_predicate_matrix",
+    "module": "runs",
+    "function": "media_job_row_is_clean_success",
+    "settings": {},
+    "args": [{"attributes":{"created":0},"kind":"sfx","status":"succeeded"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_run_failure_and_produced_terminal_paths",
+    "module": "runs",
+    "function": "mark_run_media_failed",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {"reason":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"ended_at":"now()","script_status":"failed","status":"failed"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":["set_run_attr",{"p_key":"produce_error","p_run_id":"r","p_value":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}},
+      {"args":["set_run_attr",{"p_key":"fail_loud","p_run_id":"r","p_value":true}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}},
+      {"args":["set_run_attr",{"p_key":"fail_stage","p_run_id":"r","p_value":"media_jobs"}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}}
+    ],
+    "return": {"attributes":{"fail_loud":true,"fail_stage":"media_jobs","produce_error":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},"script_status":"failed","status":"failed"}
+  },
+  {
+    "case": "test_run_failure_and_produced_terminal_paths",
+    "module": "runs",
+    "function": "mark_run_media_failed",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {"reason":"bad"},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"ended_at":"now()","script_status":"failed","status":"failed"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":"bad","id":"r"}]}},
+      {"args":["set_run_attr",{"p_key":"produce_error","p_run_id":"r","p_value":"bad"}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}},
+      {"args":["set_run_attr",{"p_key":"fail_loud","p_run_id":"r","p_value":true}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}},
+      {"args":["set_run_attr",{"p_key":"fail_stage","p_run_id":"r","p_value":"media_jobs"}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}}
+    ],
+    "return": {"attributes":{"fail_loud":true,"fail_stage":"media_jobs","produce_error":"bad"},"id":"r"}
+  },
+  {
+    "case": "test_run_failure_and_produced_terminal_paths",
+    "module": "runs",
+    "function": "maybe_mark_run_produced",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, kind, status, attributes, queued_at, created_at"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind",["sfx","visual","caption","title_style","music","voiceover"]],"call":"query.in_","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["queued_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":["created_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_run_failure_and_produced_terminal_paths",
+    "module": "runs",
+    "function": "maybe_mark_run_produced",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, kind, status, attributes, queued_at, created_at"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind",["sfx","visual","caption","title_style","music","voiceover"]],"call":"query.in_","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["queued_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":["created_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"kind":"unknown","status":"succeeded"}]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_run_failure_and_produced_terminal_paths",
+    "module": "runs",
+    "function": "maybe_mark_run_produced",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, kind, status, attributes, queued_at, created_at"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind",["sfx","visual","caption","title_style","music","voiceover"]],"call":"query.in_","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["queued_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":["created_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{},"id":"sfx","kind":"sfx","status":"running"},{"attributes":{},"id":"visual","kind":"visual","status":"succeeded"},{"attributes":{},"id":"music","kind":"music","status":"succeeded"},{"attributes":{},"id":"voiceover","kind":"voiceover","status":"succeeded"}]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_run_failure_and_produced_terminal_paths",
+    "module": "runs",
+    "function": "maybe_mark_run_produced",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, kind, status, attributes, queued_at, created_at"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind",["sfx","visual","caption","title_style","music","voiceover"]],"call":"query.in_","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["queued_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":["created_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{},"id":"sfx","kind":"sfx","status":"failed"},{"attributes":{},"id":"visual","kind":"visual","status":"succeeded"},{"attributes":{},"id":"music","kind":"music","status":"succeeded"},{"attributes":{},"id":"voiceover","kind":"voiceover","status":"succeeded"}]}},
+      {"args":[{"$fixture":"client"},"r"],"call":"hook.mark_run_media_failed","kwargs":{"reason":"required media jobs failed: sfx"},"return":{"reason":"required media jobs failed: sfx"}}
+    ],
+    "return": {"reason":"required media jobs failed: sfx"}
+  },
+  {
+    "case": "test_run_failure_and_produced_terminal_paths",
+    "module": "runs",
+    "function": "maybe_mark_run_produced",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, kind, status, attributes, queued_at, created_at"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind",["sfx","visual","caption","title_style","music","voiceover"]],"call":"query.in_","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["queued_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":["created_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{"error":"soft"},"id":"sfx","kind":"sfx","status":"succeeded"},{"attributes":{},"id":"visual","kind":"visual","status":"succeeded"},{"attributes":{},"id":"music","kind":"music","status":"succeeded"},{"attributes":{},"id":"voiceover","kind":"voiceover","status":"succeeded"}]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_run_failure_and_produced_terminal_paths",
+    "module": "runs",
+    "function": "maybe_mark_run_produced",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, kind, status, attributes, queued_at, created_at"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind",["sfx","visual","caption","title_style","music","voiceover"]],"call":"query.in_","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["queued_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":["created_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{},"id":"sfx","kind":"sfx","status":"succeeded"},{"attributes":{},"id":"visual","kind":"visual","status":"succeeded"},{"attributes":{},"id":"music","kind":"music","status":"succeeded"},{"attributes":{},"id":"voiceover","kind":"voiceover","status":"succeeded"},{"attributes":{},"kind":"caption","status":"succeeded"},{"attributes":{},"kind":"visual","status":"failed"}]}},
+      {"args":[{"$fixture":"client"},"r"],"call":"hook.mark_preview_produced","kwargs":{},"return":{"produced":true}}
+    ],
+    "return": {"produced":true}
+  },
+  {
+    "case": "test_run_span_slot_and_text_writers",
+    "module": "runs",
+    "function": "end_run",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {"note":"done"},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"ended_at":"now()","note":"done","status":"succeeded"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"r"}]}}
+    ],
+    "return": {"id":"r"}
+  },
+  {
+    "case": "test_run_span_slot_and_text_writers",
+    "module": "runs",
+    "function": "end_run",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r"],
+    "kwargs": {},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"ended_at":"now()","status":"succeeded"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_run_span_slot_and_text_writers",
+    "module": "runs",
+    "function": "start_span",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"kind":"k","name":"n","run_id":"r","service":"svc"},
+    "io": [
+      {"args":["span"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"input_preview":null,"kind":"k","name":"n","parent_span_id":null,"run_id":"r","service":"svc","target_slot_id":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"s"}]}}
+    ],
+    "return": {"id":"s"}
+  },
+  {
+    "case": "test_run_span_slot_and_text_writers",
+    "module": "runs",
+    "function": "end_span",
+    "settings": {},
+    "args": [{"$fixture":"client"},"s"],
+    "kwargs": {"attributes_patch":{"new":2},"error":{"message":"x"},"output_preview":"preview","status":"error"},
+    "io": [
+      {"args":["span"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["attributes"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","s"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{"old":1}}]}},
+      {"args":["span"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"new":2,"old":1},"ended_at":"now()","error":{"message":"x"},"output_preview":"preview","status":"error"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","s"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{"new":2,"old":1},"id":"s"}]}}
+    ],
+    "return": {"attributes":{"new":2,"old":1},"id":"s"}
+  },
+  {
+    "case": "test_run_span_slot_and_text_writers",
+    "module": "runs",
+    "function": "end_span",
+    "settings": {},
+    "args": [{"$fixture":"client"},"s"],
+    "kwargs": {"attributes_patch":{"new":2}},
+    "io": [
+      {"args":["span"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["attributes"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","s"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":["span"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"new":2},"ended_at":"now()","status":"ok"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","s"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_run_span_slot_and_text_writers",
+    "module": "runs",
+    "function": "end_span",
+    "settings": {},
+    "args": [{"$fixture":"client"},"s"],
+    "kwargs": {},
+    "io": [
+      {"args":["span"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"ended_at":"now()","status":"ok"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","s"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_run_span_slot_and_text_writers",
+    "module": "runs",
+    "function": "create_slot",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"end_ms":1,"run_id":"r","start_ms":0,"track":"visual"},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"beat_index":null,"end_ms":1,"run_id":"r","start_ms":0,"track":"visual"}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"slot"}]}}
+    ],
+    "return": {"id":"slot"}
+  },
+  {
+    "case": "test_run_span_slot_and_text_writers",
+    "module": "runs",
+    "function": "create_text_artifact",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"attributes":{"x":1},"category":"script","role_code":"writer","run_id":"r","slot_id":"slot","text":"hello"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{"category":"script","role_code":"writer","x":1},"bytes":5,"category":"script","mime":"text/plain","preview_text":"hello","produced_by_span":null,"role_code":"writer","run_id":"r","sha256":"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824","slot_id":"slot","source":"ai","storage":"inline","storage_key":"inline:2cf24dba5fb0a30e","text_content":"hello","version":1}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"a"}]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"current_artifact_id":"a"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","slot"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {"id":"a"}
+  },
+  {
+    "case": "test_run_span_slot_and_text_writers",
+    "module": "runs",
+    "function": "create_text_artifact",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"run_id":"r","sha256":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","slot_id":"slot","text":"hello"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"bytes":5,"mime":"text/plain","preview_text":"hello","produced_by_span":null,"run_id":"r","sha256":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","slot_id":"slot","source":"ai","storage":"inline","storage_key":"inline:ffffffffffffffff","text_content":"hello","version":1}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"raises":["RuntimeError","old columns"]},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"attributes":{},"bytes":5,"mime":"text/plain","preview_text":"hello","produced_by_span":null,"run_id":"r","sha256":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","slot_id":"slot","source":"ai","storage":"inline","storage_key":"inline:ffffffffffffffff","text_content":"hello","version":1}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"legacy"}]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"current_artifact_id":"legacy"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","slot"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {"id":"legacy"}
+  },
+  {
+    "case": "test_gate_enabled_default",
+    "module": "runs",
+    "function": "is_editor_gate_enabled",
+    "settings": {},
+    "args": [{}],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_gate_enabled_default",
+    "module": "runs",
+    "function": "is_editor_gate_enabled",
+    "settings": {},
+    "args": [{"HIOB_EDITOR_GATE":"0"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_gate_enabled_default",
+    "module": "runs",
+    "function": "is_editor_gate_legacy_allow",
+    "settings": {},
+    "args": [{}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_gate_enabled_default",
+    "module": "runs",
+    "function": "is_editor_gate_legacy_allow",
+    "settings": {},
+    "args": [{"HIOB_EDITOR_GATE_LEGACY_ALLOW":"1"}],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_missing_approval_raises",
+    "module": "runs",
+    "function": "assert_editor_approved",
+    "settings": {},
+    "args": [{"$fixture":"client"},"run-1"],
+    "kwargs": {"env":{}},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, attributes"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","run-1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{},"id":"run-1"}]}}
+    ],
+    "raises": ["RuntimeError","compose blocked: editor approval required (EDITOR_APPROVAL_REQUIRED)"]
+  },
+  {
+    "case": "test_approved_returns_timestamp",
+    "module": "runs",
+    "function": "assert_editor_approved",
+    "settings": {},
+    "args": [{"$fixture":"client"},"run-1"],
+    "kwargs": {"env":{}},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, attributes"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","run-1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{"editor_approved_at":"2026-07-22T00:00:00Z","editor_approved_by":"studio"},"id":"run-1"}]}}
+    ],
+    "return": "2026-07-22T00:00:00Z"
+  },
+  {
+    "case": "test_bypass_when_gate_off",
+    "module": "runs",
+    "function": "assert_editor_approved",
+    "settings": {},
+    "args": [{"$fixture":"client"},"run-1"],
+    "kwargs": {"env":{"HIOB_EDITOR_GATE":"0"}},
+    "io": [],
+    "return": "bypassed"
+  },
+  {
+    "case": "test_legacy_allow",
+    "module": "runs",
+    "function": "assert_editor_approved",
+    "settings": {},
+    "args": [{"$fixture":"client"},"run-1"],
+    "kwargs": {"env":{"HIOB_EDITOR_GATE_LEGACY_ALLOW":"1"}},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, attributes"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","run-1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{},"id":"run-1"}]}}
+    ],
+    "return": "legacy"
+  },
+  {
+    "case": "test_missing_run_row_treated_as_unapproved",
+    "module": "runs",
+    "function": "assert_editor_approved",
+    "settings": {},
+    "args": [{"$fixture":"client"},"run-missing"],
+    "kwargs": {"env":{}},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, attributes"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","run-missing"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "raises": ["RuntimeError","compose blocked: editor approval required (EDITOR_APPROVAL_REQUIRED)"]
+  },
+  {
+    "case": "test_is_visual_worker_success_rejects_error_dict",
+    "module": "runs",
+    "function": "is_visual_worker_success",
+    "settings": {},
+    "args": [{"error":"cost abort","visuals":0}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_is_visual_worker_success_rejects_error_dict",
+    "module": "runs",
+    "function": "is_visual_worker_success",
+    "settings": {},
+    "args": [{"visuals":0}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_is_visual_worker_success_rejects_error_dict",
+    "module": "runs",
+    "function": "is_visual_worker_success",
+    "settings": {},
+    "args": [{"visuals":3}],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_is_visual_worker_success_rejects_error_dict",
+    "module": "runs",
+    "function": "is_visual_worker_success",
+    "settings": {},
+    "args": [{"ok":true}],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_is_visual_worker_success_rejects_error_dict",
+    "module": "runs",
+    "function": "is_visual_worker_success",
+    "settings": {},
+    "args": [{"reused":4,"visuals":0}],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"ok":true}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"skipped":"empty_music_pool"}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"error":"x"}],
+    "kwargs": {"kind":"sfx"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"created":0,"failed":["cue0"]}],
+    "kwargs": {"kind":"sfx"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"created":2,"failed":["cue0"]}],
+    "kwargs": {"kind":"sfx"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"visuals":0}],
+    "kwargs": {"kind":"visual"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"failed":[],"skipped":2,"voiceovers":3}],
+    "kwargs": {"kind":"voiceover"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"failed":[],"skipped":5,"voiceovers":0}],
+    "kwargs": {"kind":"voiceover"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"failed":[],"skipped":0,"voiceovers":0}],
+    "kwargs": {"kind":"voiceover"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"failed":[],"skipped":1,"visuals":3}],
+    "kwargs": {"kind":"visual"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"reused":4,"skipped":0,"visuals":0}],
+    "kwargs": {"kind":"visual"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"created":0,"failed":[],"skipped":[{"reason":"already_present"}]}],
+    "kwargs": {"kind":"sfx"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"created":0,"failed":[],"skipped":[]}],
+    "kwargs": {"kind":"sfx"},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_worker_result_is_success_rejects_skipped_and_total_fail",
+    "module": "runs",
+    "function": "media_worker_result_is_success",
+    "settings": {},
+    "args": [{"music":"already_present"}],
+    "kwargs": {"kind":"music"},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_job_row_is_clean_success",
+    "module": "runs",
+    "function": "media_job_row_is_clean_success",
+    "settings": {},
+    "args": [{"attributes":{},"kind":"music","status":"succeeded"}],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_media_job_row_is_clean_success",
+    "module": "runs",
+    "function": "media_job_row_is_clean_success",
+    "settings": {},
+    "args": [{"kind":"visual","status":"failed"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_job_row_is_clean_success",
+    "module": "runs",
+    "function": "media_job_row_is_clean_success",
+    "settings": {},
+    "args": [{"attributes":{"error":"x","visuals":0},"kind":"visual","status":"succeeded"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_job_row_is_clean_success",
+    "module": "runs",
+    "function": "media_job_row_is_clean_success",
+    "settings": {},
+    "args": [{"attributes":{"visuals":0},"kind":"visual","status":"succeeded"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_media_job_row_is_clean_success",
+    "module": "runs",
+    "function": "media_job_row_is_clean_success",
+    "settings": {},
+    "args": [{"attributes":{"skipped":"empty_music_pool"},"kind":"music","status":"succeeded"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_maybe_mark_run_produced_blocks_soft_visual_success",
+    "module": "runs",
+    "function": "maybe_mark_run_produced",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r1"],
+    "kwargs": {},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, kind, status, attributes, queued_at, created_at"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind",["sfx","visual","caption","title_style","music","voiceover"]],"call":"query.in_","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["queued_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":["created_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{"error":"abort","visuals":0},"id":"j1","kind":"visual","run_id":"r1","status":"succeeded"},{"attributes":{},"id":"j2","kind":"voiceover","run_id":"r1","status":"succeeded"},{"attributes":{},"id":"j3","kind":"music","run_id":"r1","status":"succeeded"},{"attributes":{},"id":"j4","kind":"sfx","run_id":"r1","status":"succeeded"}]}}
+    ],
+    "return": {}
+  },
+  {
+    "case": "test_maybe_mark_run_produced_fails_run_on_required_job_failed",
+    "module": "runs",
+    "function": "maybe_mark_run_produced",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r1"],
+    "kwargs": {},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, kind, status, attributes, queued_at, created_at"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind",["sfx","visual","caption","title_style","music","voiceover"]],"call":"query.in_","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["queued_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":["created_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{},"id":"j1","kind":"visual","run_id":"r1","status":"failed"},{"attributes":{},"id":"j2","kind":"voiceover","run_id":"r1","status":"succeeded"},{"attributes":{},"id":"j3","kind":"music","run_id":"r1","status":"succeeded"},{"attributes":{},"id":"j4","kind":"sfx","run_id":"r1","status":"succeeded"}]}},
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"ended_at":"now()","script_status":"failed","status":"failed"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{"beat_plan":{"n":1},"keep_me":"alive"},"ended_at":"now()","id":"r1","script_status":"failed","status":"failed"}]}},
+      {"args":["set_run_attr",{"p_key":"produce_error","p_run_id":"r1","p_value":"required media jobs failed: visual"}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}},
+      {"args":["set_run_attr",{"p_key":"fail_loud","p_run_id":"r1","p_value":true}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}},
+      {"args":["set_run_attr",{"p_key":"fail_stage","p_run_id":"r1","p_value":"media_jobs"}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}}
+    ],
+    "return": {"attributes":{"beat_plan":{"n":1},"fail_loud":true,"fail_stage":"media_jobs","keep_me":"alive","produce_error":"required media jobs failed: visual"},"ended_at":"now()","id":"r1","script_status":"failed","status":"failed"}
+  },
+  {
+    "case": "test_mark_run_media_failed_uses_set_run_attr_no_bag_wipe",
+    "module": "runs",
+    "function": "mark_run_media_failed",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r-wipe"],
+    "kwargs": {"reason":"required media jobs failed: visual"},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"ended_at":"now()","script_status":"failed","status":"failed"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r-wipe"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{"editor_approved_at":"2026-07-22T00:00:00Z","parzifal_master_sheet":{"ok":true},"side_jobs":{"x":1}},"ended_at":"now()","id":"r-wipe","script_status":"failed","status":"failed"}]}},
+      {"args":["set_run_attr",{"p_key":"produce_error","p_run_id":"r-wipe","p_value":"required media jobs failed: visual"}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}},
+      {"args":["set_run_attr",{"p_key":"fail_loud","p_run_id":"r-wipe","p_value":true}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}},
+      {"args":["set_run_attr",{"p_key":"fail_stage","p_run_id":"r-wipe","p_value":"media_jobs"}],"call":"db.rpc","kwargs":{},"return":{"$fixture":"rpc"}},
+      {"args":[],"call":"rpc.execute","kwargs":{},"return":{"$data":null}}
+    ],
+    "return": {"attributes":{"editor_approved_at":"2026-07-22T00:00:00Z","fail_loud":true,"fail_stage":"media_jobs","parzifal_master_sheet":{"ok":true},"produce_error":"required media jobs failed: visual","side_jobs":{"x":1}},"ended_at":"now()","id":"r-wipe","script_status":"failed","status":"failed"}
+  },
+  {
+    "case": "test_maybe_mark_run_produced_marks_preview_only_on_clean_success",
+    "module": "runs",
+    "function": "maybe_mark_run_produced",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r1"],
+    "kwargs": {},
+    "io": [
+      {"args":["production_jobs"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, kind, status, attributes, queued_at, created_at"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind",["sfx","visual","caption","title_style","music","voiceover"]],"call":"query.in_","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["queued_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":["created_at"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"attributes":{"visuals":4},"id":"j1","kind":"visual","run_id":"r1","status":"succeeded"},{"attributes":{},"id":"j2","kind":"voiceover","run_id":"r1","status":"succeeded"},{"attributes":{},"id":"j3","kind":"music","run_id":"r1","status":"succeeded"},{"attributes":{},"id":"j4","kind":"sfx","run_id":"r1","status":"succeeded"}]}},
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"script_status":"produced"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"r1","script_status":"produced","status":"running"}]}}
+    ],
+    "return": {"id":"r1","script_status":"produced","status":"running"}
+  },
+  {
+    "case": "test_render_job_patch_requires_url_for_done",
+    "module": "runs",
+    "function": "render_job_patch_after_compose",
+    "settings": {},
+    "args": [{"duration_s":12,"output_url":"https://cdn.example/a.mp4"}],
+    "kwargs": {},
+    "io": [],
+    "return": {"completed_at":"now()","duration_s":12,"output_url":"https://cdn.example/a.mp4","status":"done"}
+  },
+  {
+    "case": "test_render_job_patch_requires_url_for_done",
+    "module": "runs",
+    "function": "render_job_patch_after_compose",
+    "settings": {},
+    "args": [{"render_dispatched":true,"snapshot_id":"s1"}],
+    "kwargs": {},
+    "io": [],
+    "return": {"metadata":{"awaiting_output_url":true,"render_dispatched":true,"snapshot_id":"s1"},"output_url":null,"status":"processing"}
+  },
+  {
+    "case": "test_check_run_render_ready_blocks_missing_voice_and_visual",
+    "module": "render_gate",
+    "function": "check_run_render_ready",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r1"],
+    "kwargs": {"require_voice_per_beat":true},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, track, beat_index, current_artifact_id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"beat_index":0,"current_artifact_id":"a1","run_id":"r1","track":"visual"},{"beat_index":1,"current_artifact_id":null,"run_id":"r1","track":"visual"},{"beat_index":0,"current_artifact_id":"v1","run_id":"r1","track":"voiceover"}]}}
+    ],
+    "return": {"$dataclass":["hiob_platform.render_gate","RenderReadiness",{"ok":false,"violations":{"$tuple":["P1 보이스 미결박 비트 [1] (음소거 위험)","비주얼 미결박 비트 [1]"]},"warnings":{"$tuple":["음악 트랙 없음"]}}]}
+  },
+  {
+    "case": "test_check_run_render_ready_ok_when_bound",
+    "module": "render_gate",
+    "function": "check_run_render_ready",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r1"],
+    "kwargs": {"require_voice_per_beat":true},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, track, beat_index, current_artifact_id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"beat_index":0,"current_artifact_id":"a1","run_id":"r1","track":"visual"},{"beat_index":0,"current_artifact_id":"v1","run_id":"r1","track":"voiceover"},{"beat_index":null,"current_artifact_id":"m1","run_id":"r1","track":"music"}]}}
+    ],
+    "return": {"$dataclass":["hiob_platform.render_gate","RenderReadiness",{"ok":true,"violations":{"$tuple":[]},"warnings":{"$tuple":[]}}]}
+  },
+  {
+    "case": "test_mark_preview_produced_does_not_set_run_succeeded",
+    "module": "runs",
+    "function": "mark_preview_produced",
+    "settings": {},
+    "args": [{"$fixture":"client"},"r1"],
+    "kwargs": {},
+    "io": [
+      {"args":["run"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"script_status":"produced"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","r1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"r1","script_status":"produced","status":"running"}]}}
+    ],
+    "return": {"id":"r1","script_status":"produced","status":"running"}
+  },
+  {
+    "case": "test_placement_primitives_and_resolver",
+    "module": "placement",
+    "function": "_next_artifact_version",
+    "settings": {},
+    "args": [{"$fixture":"client"},"slot"],
+    "kwargs": {},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["slot_id","slot"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": 1
+  },
+  {
+    "case": "test_placement_primitives_and_resolver",
+    "module": "placement",
+    "function": "_next_artifact_version",
+    "settings": {},
+    "args": [{"$fixture":"client"},"slot"],
+    "kwargs": {},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["slot_id","slot"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"version":4}]}}
+    ],
+    "return": 5
+  },
+  {
+    "case": "test_placement_primitives_and_resolver",
+    "module": "placement",
+    "function": "_ensure_slot",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beat_index":0,"end_ms":10,"run_id":"r","start_ms":0,"track":"visual"},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["*"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track","visual"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["beat_index",0],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"existing"}]}}
+    ],
+    "return": {"id":"existing"}
+  },
+  {
+    "case": "test_placement_primitives_and_resolver",
+    "module": "placement",
+    "function": "_ensure_slot",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beat_index":0,"end_ms":10,"run_id":"r","start_ms":0,"track":"visual"},
+    "io": [
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["*"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track","visual"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["beat_index",0],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"beat_index":0,"end_ms":10,"run_id":"r","start_ms":0,"track":"visual"}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"inserted"}]}}
+    ],
+    "return": {"id":"inserted"}
+  },
+  {
+    "case": "test_placement_primitives_and_resolver",
+    "module": "placement",
+    "function": "_artifact_from_item",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"item":{"id":"i","mime":"video/mp4","sha256":"h","storage_key":"k"},"reuse":"demo","run_id":"r","slot_id":"s"},
+    "io": [
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["slot_id","s"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"version":1}]}},
+      {"args":[{"attributes":{"placed_from_asset_library_item":"i","reuse":"demo","source":"imported"},"bytes":null,"duration_ms":null,"height":null,"mime":"video/mp4","run_id":"r","sha256":"h","slot_id":"s","source":"imported","storage":"supabase","storage_key":"k","version":2,"width":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"artifact"}]}}
+    ],
+    "return": {"id":"artifact"}
+  },
+  {
+    "case": "test_placement_primitives_and_resolver",
+    "module": "placement",
+    "function": "_resolve_placements",
+    "settings": {},
+    "args": [[],{},10,0],
+    "kwargs": {"at_ms":7},
+    "io": [],
+    "return": [{"beat":0,"duration_ms":10,"start_ms":7}]
+  },
+  {
+    "case": "test_placement_primitives_and_resolver",
+    "module": "placement",
+    "function": "_resolve_placements",
+    "settings": {},
+    "args": [[2],{},10,0],
+    "kwargs": {"at_ms":7},
+    "io": [],
+    "return": [{"beat":2,"duration_ms":10,"start_ms":7}]
+  },
+  {
+    "case": "test_placement_primitives_and_resolver",
+    "module": "placement",
+    "function": "_resolve_placements",
+    "settings": {},
+    "args": [[2,1],{},10,30],
+    "kwargs": {"mode":"append"},
+    "io": [],
+    "return": [{"beat":2,"duration_ms":10,"start_ms":30},{"beat":1,"duration_ms":10,"start_ms":40}]
+  },
+  {
+    "case": "test_placement_primitives_and_resolver",
+    "module": "placement",
+    "function": "_resolve_placements",
+    "settings": {},
+    "args": [[0,1],{"$pairs":[[0,{"$tuple":[5,0]}]]},10,20],
+    "kwargs": {},
+    "io": [],
+    "return": [{"beat":0,"duration_ms":10,"start_ms":5},{"beat":1,"duration_ms":10,"start_ms":20}]
+  },
+  {
+    "case": "test_place_media_validation_and_happy_path",
+    "module": "placement",
+    "function": "_place_media",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"aspect":"9:16","beats":[],"duration_ms":null,"effects":null,"item":{"storage_key":"k"},"reuse":"x","run_id":"r"},
+    "io": [],
+    "raises": ["ValueError","beats must be a non-empty list (or at_ms given)"]
+  },
+  {
+    "case": "test_place_media_validation_and_happy_path",
+    "module": "placement",
+    "function": "_place_media",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"aspect":"9:16","beats":[0],"duration_ms":null,"effects":null,"item":{},"reuse":"x","run_id":"r"},
+    "io": [],
+    "raises": ["ValueError","library item has no storage_key"]
+  },
+  {
+    "case": "test_place_media_validation_and_happy_path",
+    "module": "placement",
+    "function": "_place_media",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"aspect":"9:16","attributes":{"a":1},"beats":[1,0,1],"duration_ms":10,"effects":[{"kind":"fx"}],"item":{"mime":"video/mp4","sha256":"h","storage_key":"k"},"mode":"at_beat","reuse":"reuse","run_id":"r"},
+    "io": [
+      {"args":[{"$fixture":"client"}],"call":"hook.ensure_timeline","kwargs":{"aspect":"9:16","duration_ms":20,"run_id":"r"},"return":{"duration_ms":5,"id":"timeline"}},
+      {"args":[{"$fixture":"client"}],"call":"hook.ensure_track","kwargs":{"kind":"video","label":"Video","ord":0,"timeline_id":"timeline","z_index":0},"return":{"id":"track"}},
+      {"args":["clip"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["start_ms, duration_ms, beat_index"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track_id","track"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"beat_index":0,"duration_ms":4,"start_ms":3}]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["*"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track","visual"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["beat_index",0],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"slot-0"}]}},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["slot_id","slot-0"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":[{"attributes":{"placed_from_asset_library_item":null,"reuse":"reuse","source":"imported"},"bytes":null,"duration_ms":null,"height":null,"mime":"video/mp4","run_id":"r","sha256":"h","slot_id":"slot-0","source":"imported","storage":"supabase","storage_key":"k","version":1,"width":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"artifact"}]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["*"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track","visual"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["beat_index",0],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"slot-0"}]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"current_artifact_id":"artifact"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","slot-0"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":[{"$fixture":"client"}],"call":"hook.create_clip","kwargs":{"artifact_id":"artifact","attributes":{"a":1},"beat_index":0,"duration_ms":4,"effects":[{"kind":"fx"}],"start_ms":3,"track_id":"track"},"return":{"id":"clip-1"}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["*"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track","visual"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["beat_index",1],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"slot-1"}]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"current_artifact_id":"artifact"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","slot-1"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":[{"$fixture":"client"}],"call":"hook.create_clip","kwargs":{"artifact_id":"artifact","attributes":{"a":1},"beat_index":1,"duration_ms":10,"effects":[{"kind":"fx"}],"start_ms":7,"track_id":"track"},"return":{"id":"clip-2"}},
+      {"args":["timeline"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"duration_ms":17}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","timeline"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {"artifact_id":"artifact","beats":[0,1],"clip_ids":["clip-1","clip-2"],"end_ms":17,"per_clip_ms":10,"run_id":"r","start_ms":3,"storage_key":"k","timeline_id":"timeline","track_id":"track"}
+  },
+  {
+    "case": "test_place_media_validation_and_happy_path",
+    "module": "placement",
+    "function": "_place_media",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"aspect":"9:16","beats":[0],"duration_ms":10,"effects":null,"item":{"mime":"video/mp4","sha256":"h","storage_key":"k"},"reuse":"reuse","run_id":"r"},
+    "io": [
+      {"args":[{"$fixture":"client"}],"call":"hook.ensure_timeline","kwargs":{"aspect":"9:16","duration_ms":10,"run_id":"r"},"return":{"duration_ms":999,"id":"timeline"}},
+      {"args":[{"$fixture":"client"}],"call":"hook.ensure_track","kwargs":{"kind":"video","label":"Video","ord":0,"timeline_id":"timeline","z_index":0},"return":{"id":"track"}},
+      {"args":["clip"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["start_ms, duration_ms, beat_index"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track_id","track"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["*"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track","visual"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["beat_index",0],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"slot"}]}},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["artifact"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["slot_id","slot"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["version"],"call":"query.order","kwargs":{"desc":true},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":[{"attributes":{"placed_from_asset_library_item":null,"reuse":"reuse","source":"imported"},"bytes":null,"duration_ms":null,"height":null,"mime":"video/mp4","run_id":"r","sha256":"h","slot_id":"slot","source":"imported","storage":"supabase","storage_key":"k","version":1,"width":null}],"call":"query.insert","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"artifact"}]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["*"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track","visual"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["beat_index",0],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"slot"}]}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"current_artifact_id":"artifact"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","slot"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":[{"$fixture":"client"}],"call":"hook.create_clip","kwargs":{"artifact_id":"artifact","attributes":null,"beat_index":0,"duration_ms":10,"effects":null,"start_ms":0,"track_id":"track"},"return":{"id":"clip-3"}}
+    ],
+    "return": {"artifact_id":"artifact","beats":[0],"clip_ids":["clip-3"],"end_ms":10,"per_clip_ms":10,"run_id":"r","start_ms":0,"storage_key":"k","timeline_id":"timeline","track_id":"track"}
+  },
+  {
+    "case": "test_place_media_validation_and_happy_path",
+    "module": "placement",
+    "function": "_place_media",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"aspect":"9:16","beats":[0],"duration_ms":10,"effects":null,"item":{"mime":"video/mp4","sha256":"h","storage_key":"k"},"reuse":"reuse","run_id":"r"},
+    "io": [
+      {"args":[{"$fixture":"client"}],"call":"hook.ensure_timeline","kwargs":{"aspect":"9:16","duration_ms":10,"run_id":"r"},"return":{"duration_ms":999,"id":"timeline"}},
+      {"args":[{"$fixture":"client"}],"call":"hook.ensure_track","kwargs":{"kind":"video","label":"Video","ord":0,"timeline_id":"timeline","z_index":0},"return":{"id":"track"}},
+      {"args":["clip"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["start_ms, duration_ms, beat_index"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track_id","track"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":[[0],{},10,0],"call":"hook._resolve_placements","kwargs":{"at_ms":null,"mode":"append"},"return":[]}
+    ],
+    "raises": ["ValueError","no placements resolved"]
+  },
+  {
+    "case": "test_placement_public_helpers",
+    "module": "placement",
+    "function": "place_library_video",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beats":[0],"item":{"kind":"image"},"run_id":"r"},
+    "io": [],
+    "raises": ["ValueError","library item is kind='image', expected video"]
+  },
+  {
+    "case": "test_placement_public_helpers",
+    "module": "placement",
+    "function": "place_library_video",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"at_ms":12,"item":{"kind":"video"},"run_id":"r"},
+    "io": [
+      {"args":[{"$fixture":"client"}],"call":"hook._place_media","kwargs":{"aspect":"9:16","at_ms":12,"attributes":null,"beats":[],"duration_ms":null,"effects":null,"item":{"kind":"video"},"mode":"at_beat","reuse":"library_placement","run_id":"r"},"return":{"artifact_id":"a","clip_ids":["c"],"per_clip_ms":10,"start_ms":0,"timeline_id":"t"}}
+    ],
+    "return": {"artifact_id":"a","clip_ids":["c"],"per_clip_ms":10,"start_ms":0,"timeline_id":"t"}
+  },
+  {
+    "case": "test_placement_public_helpers",
+    "module": "placement",
+    "function": "_is_image_item",
+    "settings": {},
+    "args": [{"kind":"image"}],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_placement_public_helpers",
+    "module": "placement",
+    "function": "_is_image_item",
+    "settings": {},
+    "args": [{"mime":"image/png"}],
+    "kwargs": {},
+    "io": [],
+    "return": true
+  },
+  {
+    "case": "test_placement_public_helpers",
+    "module": "placement",
+    "function": "_is_image_item",
+    "settings": {},
+    "args": [{"kind":"video","mime":"video/mp4"}],
+    "kwargs": {},
+    "io": [],
+    "return": false
+  },
+  {
+    "case": "test_placement_public_helpers",
+    "module": "placement",
+    "function": "place_social_proof",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"item":{"kind":"image"},"quote":"proof","run_id":"r"},
+    "io": [
+      {"args":[{"$fixture":"client"}],"call":"hook._place_media","kwargs":{"aspect":"9:16","attributes":null,"beats":[0],"duration_ms":null,"effects":[{"kind":"proof-frame"}],"item":{"kind":"image"},"mode":"append","reuse":"social_proof_placement","run_id":"r"},"return":{"artifact_id":"a","clip_ids":["c"],"per_clip_ms":10,"start_ms":0,"timeline_id":"t"}},
+      {"args":[{"$fixture":"client"}],"call":"hook.ensure_track","kwargs":{"kind":"overlay","label":"Proof Text","ord":5,"timeline_id":"t","z_index":5},"return":{"id":"overlay"}},
+      {"args":[{"$fixture":"client"}],"call":"hook.create_clip","kwargs":{"artifact_id":null,"attributes":null,"beat_index":0,"duration_ms":10,"start_ms":0,"text_content":"proof","track_id":"overlay"},"return":{"id":"quote"}}
+    ],
+    "return": {"artifact_id":"a","clip_ids":["c"],"per_clip_ms":10,"proof_frame":true,"quote_clip_id":"quote","start_ms":0,"timeline_id":"t","treatment":"card (proof-frame)"}
+  },
+  {
+    "case": "test_placement_public_helpers",
+    "module": "placement",
+    "function": "place_social_proof",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"item":{"kind":"video"},"run_id":"r"},
+    "io": [
+      {"args":[{"$fixture":"client"}],"call":"hook._place_media","kwargs":{"aspect":"9:16","attributes":null,"beats":[0],"duration_ms":null,"effects":null,"item":{"kind":"video"},"mode":"append","reuse":"social_proof_placement","run_id":"r"},"return":{"artifact_id":"a","clip_ids":["c"],"per_clip_ms":10,"start_ms":0,"timeline_id":"t"}}
+    ],
+    "return": {"artifact_id":"a","clip_ids":["c"],"per_clip_ms":10,"proof_frame":false,"start_ms":0,"timeline_id":"t","treatment":"full-bleed video"}
+  },
+  {
+    "case": "test_demo_broll_errors_and_success",
+    "module": "placement",
+    "function": "place_demo_broll",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beat":0,"item":{},"run_id":"r"},
+    "io": [
+      {"args":["timeline"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "raises": ["ValueError","no timeline for run"]
+  },
+  {
+    "case": "test_demo_broll_errors_and_success",
+    "module": "placement",
+    "function": "place_demo_broll",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beat":0,"item":{},"run_id":"r"},
+    "io": [
+      {"args":["timeline"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"t"}]}},
+      {"args":["timeline_track"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["timeline_id","t"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind","video"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "raises": ["ValueError","no video track"]
+  },
+  {
+    "case": "test_demo_broll_errors_and_success",
+    "module": "placement",
+    "function": "place_demo_broll",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beat":2,"item":{},"run_id":"r"},
+    "io": [
+      {"args":["timeline"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"t"}]}},
+      {"args":["timeline_track"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["timeline_id","t"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind","video"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"vt"}]}},
+      {"args":["clip"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, start_ms, duration_ms"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track_id","vt"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["beat_index",2],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "raises": ["ValueError","no video clip at beat 2"]
+  },
+  {
+    "case": "test_demo_broll_errors_and_success",
+    "module": "placement",
+    "function": "place_demo_broll",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beat":2,"item":{"storage_key":"key"},"run_id":"r"},
+    "io": [
+      {"args":["timeline"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"t"}]}},
+      {"args":["timeline_track"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["timeline_id","t"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind","video"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"vt"}]}},
+      {"args":["clip"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id, start_ms, duration_ms"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track_id","vt"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["beat_index",2],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"duration_ms":null,"id":"c","start_ms":4}]}},
+      {"args":[{"$fixture":"client"}],"call":"hook._ensure_slot","kwargs":{"beat_index":2,"end_ms":4,"run_id":"r","start_ms":4,"track":"visual"},"return":{"id":"s"}},
+      {"args":[{"$fixture":"client"}],"call":"hook._artifact_from_item","kwargs":{"item":{"storage_key":"key"},"reuse":"demo_broll","run_id":"r","slot_id":"s"},"return":{"id":"a"}},
+      {"args":["slot"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"current_artifact_id":"a"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","s"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":["clip"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[{"artifact_id":"a","updated_at":"now()"}],"call":"query.update","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id","c"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "return": {"artifact_id":"a","beat":2,"clip_id":"c","run_id":"r","storage_key":"key"}
+  },
+  {
+    "case": "test_sticker_errors_and_success",
+    "module": "placement",
+    "function": "place_sticker",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beats":[],"item":{},"run_id":"r"},
+    "io": [],
+    "raises": ["ValueError","beats required"]
+  },
+  {
+    "case": "test_sticker_errors_and_success",
+    "module": "placement",
+    "function": "place_sticker",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beats":[0],"item":{},"run_id":"r"},
+    "io": [
+      {"args":["timeline"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "raises": ["ValueError","no timeline for run"]
+  },
+  {
+    "case": "test_sticker_errors_and_success",
+    "module": "placement",
+    "function": "place_sticker",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beats":[0],"item":{},"run_id":"r"},
+    "io": [
+      {"args":["timeline"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"t"}]}},
+      {"args":["timeline_track"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["timeline_id","t"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind","video"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}}
+    ],
+    "raises": ["ValueError","no video track"]
+  },
+  {
+    "case": "test_sticker_errors_and_success",
+    "module": "placement",
+    "function": "place_sticker",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beats":[0],"item":{},"run_id":"r"},
+    "io": [
+      {"args":["timeline"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"t"}]}},
+      {"args":["timeline_track"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["timeline_id","t"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind","video"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"v"}]}},
+      {"args":["clip"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["beat_index, start_ms, duration_ms"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track_id","v"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[]}},
+      {"args":[{"$fixture":"client"}],"call":"hook.ensure_track","kwargs":{"kind":"sticker","label":"Stickers","ord":15,"timeline_id":"t","z_index":15},"return":{"id":"stickers"}}
+    ],
+    "raises": ["ValueError","none of the requested beats exist on the video track"]
+  },
+  {
+    "case": "test_sticker_errors_and_success",
+    "module": "placement",
+    "function": "place_sticker",
+    "settings": {},
+    "args": [{"$fixture":"client"}],
+    "kwargs": {"beats":[0,9,0],"item":{},"run_id":"r"},
+    "io": [
+      {"args":["timeline"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["run_id","r"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[1],"call":"query.limit","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"t"}]}},
+      {"args":["timeline_track"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["id"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["timeline_id","t"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["kind","video"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"id":"v"}]}},
+      {"args":["clip"],"call":"db.table","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["beat_index, start_ms, duration_ms"],"call":"query.select","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":["track_id","v"],"call":"query.eq","kwargs":{},"return":{"$fixture":"query"}},
+      {"args":[],"call":"query.execute","kwargs":{},"return":{"$data":[{"beat_index":0,"duration_ms":20,"start_ms":10},{"beat_index":null,"duration_ms":1,"start_ms":0}]}},
+      {"args":[{"$fixture":"client"}],"call":"hook.ensure_track","kwargs":{"kind":"sticker","label":"Stickers","ord":15,"timeline_id":"t","z_index":15},"return":{"id":"stickers"}},
+      {"args":[{"$fixture":"client"}],"call":"hook._ensure_slot","kwargs":{"beat_index":0,"end_ms":30,"run_id":"r","start_ms":10,"track":"effect"},"return":{"id":"s"}},
+      {"args":[{"$fixture":"client"}],"call":"hook._artifact_from_item","kwargs":{"item":{},"reuse":"sticker_placement","run_id":"r","slot_id":"s"},"return":{"id":"a"}},
+      {"args":[{"$fixture":"client"}],"call":"hook.create_clip","kwargs":{"artifact_id":"a","beat_index":0,"duration_ms":20,"effects":null,"start_ms":10,"track_id":"stickers","transforms":null},"return":{"id":"c"}}
+    ],
+    "return": {"artifact_id":"a","beats":[0],"clip_ids":["c"],"run_id":"r","track_id":"stickers"}
+  }
+]
