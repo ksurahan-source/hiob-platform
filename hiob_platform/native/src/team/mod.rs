@@ -6,14 +6,28 @@ macro_rules! fields {($py:expr; $($key:literal => $value:expr),+ $(,)?) => {{
     $(fields.set_item($key,$value)?;)+
     fields
 }};}
+mod alignment;
 mod binding;
+mod config;
 mod coverage;
+mod music;
 mod records;
+mod repack;
+mod repack_io;
+mod scenes;
+mod subshots;
 mod timeline;
 #[pymodule]
-fn _team_records(m: &Bound<'_, PyModule>) -> PyResult<()> {
+fn team(m: &Bound<'_, PyModule>) -> PyResult<()> {
     records::register(m)?;
     timeline::register(m)?;
     coverage::register(m)?;
-    binding::register(m)
+    binding::register(m)?;
+    repack::register(m)?;
+    repack_io::register(m)?;
+    alignment::register(m)?;
+    music::register(m)?;
+    scenes::register(m)?;
+    config::register(m)?;
+    subshots::register(m)
 }

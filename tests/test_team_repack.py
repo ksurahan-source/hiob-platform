@@ -101,6 +101,9 @@ def test_repack_updates_all_lanes_slots_music_and_markers():
     assert result == {"updated_clips": 9, "new_duration_ms": 10_500, "beats": 3}
     marker_update = [q.payload for q in client.executed if q.table_name == "timeline" and q.operation == "update"][-1]
     assert [marker["beatIndex"] for marker in marker_update["markers"]] == [0, 1, 2]
+    positions = team._beat_positions_from_markers(marker_update["markers"])
+    assert sorted(positions) == [0, 1, 2]
+    assert positions[2]["visual_duration_ms"] == marker_update["markers"][2]["durationMs"]
     slot_updates = [q for q in client.executed if q.table_name == "slot" and q.operation == "update"]
     assert len(slot_updates) == 9
 

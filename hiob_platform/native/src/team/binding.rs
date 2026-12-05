@@ -2,7 +2,7 @@ use super::*;
 use pyo3::types::PyList;
 
 #[pyfunction]
-fn _artifact_duration_by_id<'p>(
+pub(super) fn _artifact_duration_by_id<'p>(
     client: &Obj<'p>,
     slot_rows: &Obj<'p>,
 ) -> PyResult<Bound<'p, PyDict>> {
