@@ -90,3 +90,5 @@ mod render;
 
 mod notify;
 mod schemas;
+
+mod brand;
