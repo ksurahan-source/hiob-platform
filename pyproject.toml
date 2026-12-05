@@ -78,3 +78,9 @@ target = "hiob_platform.storage"
 path = "hiob_platform/native/Cargo.toml"
 binding = "PyO3"
 args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_platform.placement"
+path = "hiob_platform/native/Cargo.toml"
+binding = "PyO3"
+args = ["--locked"]
