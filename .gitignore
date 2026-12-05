@@ -7,3 +7,7 @@ coverage.xml
 dist/
 build/
 *.egg-info
+
+/hiob_platform/native/target/
+*.so
+*.dylib

@@ -1,0 +1,11 @@
+[package]
+name = "hiob-platform"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.27.2", features = ["abi3-py311", "extension-module"] }
