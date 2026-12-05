@@ -66,3 +66,9 @@ target = "hiob_platform.brand_kit"
 path = "hiob_platform/native/Cargo.toml"
 binding = "PyO3"
 args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_platform.pronunciation"
+path = "hiob_platform/native/Cargo.toml"
+binding = "PyO3"
+args = ["--locked"]

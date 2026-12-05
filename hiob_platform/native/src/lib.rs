@@ -92,3 +92,5 @@ mod notify;
 mod schemas;
 
 mod brand;
+
+mod pronunciation;
