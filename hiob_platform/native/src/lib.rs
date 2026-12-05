@@ -94,3 +94,5 @@ mod schemas;
 mod brand;
 
 mod pronunciation;
+
+mod storage;
