@@ -96,3 +96,9 @@ target = "hiob_platform.role_artifacts"
 path = "hiob_platform/native/Cargo.toml"
 binding = "PyO3"
 args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_platform._team_records"
+path = "hiob_platform/native/Cargo.toml"
+binding = "PyO3"
+args = ["--locked"]
