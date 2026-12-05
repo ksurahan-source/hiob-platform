@@ -98,7 +98,7 @@ binding = "PyO3"
 args = ["--locked"]
 
 [[tool.setuptools-rust.ext-modules]]
-target = "hiob_platform._team_records"
+target = "hiob_platform.team"
 path = "hiob_platform/native/Cargo.toml"
 binding = "PyO3"
 args = ["--locked"]

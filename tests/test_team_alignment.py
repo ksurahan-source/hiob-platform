@@ -142,7 +142,7 @@ def test_sync_audio_terminal_states(timeline, tracks, expected):
     assert team.sync_audio_positions_from_markers(client, "run")["skipped"] == expected
 
 
-def test_sync_audio_positions_clamps_and_preserves():
+def test_sync_audio_positions_preserves_full_voice_and_sets_empty_sfx_duration():
     client = QueueClient()
     client.queue(
         "timeline",
@@ -170,7 +170,7 @@ def test_sync_audio_positions_clamps_and_preserves():
     assert team.sync_audio_positions_from_markers(client, "run") == {"synced": 2}
     updates = [q.payload for q in client.executed if q.operation == "update"]
     assert updates == [
-        {"start_ms": 1000, "duration_ms": 2000, "updated_at": "now()"},
+        {"start_ms": 1000, "duration_ms": 3000, "updated_at": "now()"},
         {"start_ms": 1000, "duration_ms": 2000, "updated_at": "now()"},
     ]
 
