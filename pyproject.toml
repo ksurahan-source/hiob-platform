@@ -25,8 +25,26 @@ fail_under = 100
 show_missing = true
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=68", "setuptools-rust==1.14.0"]
+build-backend = "setuptools.build_meta"
 
-[tool.hatch.build.targets.wheel]
+[tool.setuptools]
 packages = ["hiob_platform"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_platform.client"
+path = "hiob_platform/native/Cargo.toml"
+binding = "PyO3"
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_platform.agent_outputs"
+path = "hiob_platform/native/Cargo.toml"
+binding = "PyO3"
+args = ["--locked"]
+
+[[tool.setuptools-rust.ext-modules]]
+target = "hiob_platform.render_gate"
+path = "hiob_platform/native/Cargo.toml"
+binding = "PyO3"
+args = ["--locked"]
